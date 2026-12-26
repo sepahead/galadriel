@@ -1,0 +1,57 @@
+{
+  "schema": "galadriel.qualification-license-input-revision.v2",
+  "revision": "2026-12-26-pin-project-lite-0.2.19",
+  "scope": "exact_lock_patch_projection_only",
+  "release_authority": false,
+  "inventory_scope": "CARGO_DENY_HOST_FILTERED_GRAPH",
+  "package_count": 381,
+  "license_assignment_count": 705,
+  "historical": {
+    "source_record": "release/0.9.0/tool-inputs/rustsec-2026-0386-license-2026-10-24.json",
+    "lockfile_sha256": "5bf591bcd3dadea414c713a73a5fbee3c415bdfa345e21d0d85522153f614a4d",
+    "projections": {
+      "package_ids_sha256": "3d6cdd14bccd38d3e0ffce2d775775c18afb8ed38408c93baac00b10f6e521c7",
+      "semantic_sha256": "93d4f1df1271e256f2e7332687343a7a17ae15b63071634beadbe52bddf33365"
+    },
+    "current_qualification_authority": false
+  },
+  "active": {
+    "lockfile_sha256": "5e2985f7130cc4cb2eb7c9dcc56d0cca3e2edfd6d1a3be0e849191024cd75324",
+    "projections": {
+      "package_ids_sha256": "13c647fa0a8a0d70c4277e98733394d986eedec93a46178625444803af05daf7",
+      "semantic_sha256": "f5b4e3cf620e039a4063e06850e117f58cc1d5bef862a6adbf8eef884e9884b9"
+    }
+  },
+  "changed_identities": {
+    "removed": [
+      "registry+https://github.com/rust-lang/crates.io-index#pin-project-lite@0.2.17"
+    ],
+    "added": [
+      "registry+https://github.com/rust-lang/crates.io-index#pin-project-lite@0.2.19"
+    ]
+  },
+  "license_policy_summary": {
+    "accepted_help_count": 373,
+    "skipped_note_count": 8,
+    "skipped_private_crates": [
+      "galadriel-cli",
+      "galadriel-core",
+      "galadriel-dependence",
+      "galadriel-eval",
+      "galadriel-justify",
+      "galadriel-ncp",
+      "galadriel-sim",
+      "zenoh-transport"
+    ],
+    "note": "pin-project-lite 0.2.19 replaces yanked 0.2.17. It keeps pin-project-lite's Apache-2.0 OR MIT license assignment. Only pin-project-lite's version and checksum change in the lock; no other package or dependency edge changes. The package and assignment counts are unchanged."
+  },
+  "reconstruction": {
+    "method": "cargo metadata --locked --offline --all-features and cargo deny 0.19.9 list --layout crate on the exact lock, checked by repo_work/qualification_artifacts.py",
+    "scope": "Observed package and assignment identity; no new legal clearance, upstream signature, scientific release, or terminal qualification."
+  },
+  "unchanged_requirements": [
+    "Exact closed Cargo metadata and lock joins",
+    "License policy, tools, and advisory database",
+    "Historical terminal artifacts and source evidence"
+  ]
+}

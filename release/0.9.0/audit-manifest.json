@@ -101,12 +101,12 @@
       "size_bytes": 16218
     },
     {
-      "git_blob_id": "27c9e6390afc1c738fb8de82efd2a4ea493b2bc5",
+      "git_blob_id": "b36adcfb98e81de999603f88b2b3cffcbaa2ddb1",
       "git_mode": "100644",
       "path": "CHANGELOG.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "3a4eb5abf12dd964c8d1611f6e57084cef779931c94bfacd8cb5a662837ed3b1",
-      "size_bytes": 69732
+      "sha256": "b2dc1ee392dfddd293773b35de589e02d7cb11b76281e33d2b36e35da83675f4",
+      "size_bytes": 69963
     },
     {
       "git_blob_id": "93e56077732b34820e2594e8f61d5579b5f9849d",
@@ -149,11 +149,11 @@
       "size_bytes": 5173
     },
     {
-      "git_blob_id": "8529d29bc754e803e06ba1e78c0e1e51a6f4759b",
+      "git_blob_id": "ed074d25b5d8966bc28668fd482f145c9d727185",
       "git_mode": "100644",
       "path": "Cargo.lock",
       "purpose": "locked software/toolchain input",
-      "sha256": "5bf591bcd3dadea414c713a73a5fbee3c415bdfa345e21d0d85522153f614a4d",
+      "sha256": "5e2985f7130cc4cb2eb7c9dcc56d0cca3e2edfd6d1a3be0e849191024cd75324",
       "size_bytes": 107902
     },
     {
@@ -1645,12 +1645,12 @@
       "size_bytes": 55448
     },
     {
-      "git_blob_id": "596e0073085031f531ab787eff6784bc9fb4177d",
+      "git_blob_id": "c2ecb74987029e579101a14f3172038ca3dbc9fa",
       "git_mode": "100644",
       "path": "docs/DEPENDENCY-POLICY.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "690bf37f1f6499b0995c4cb918821aa53a0a2665faa671218e584348a39da568",
-      "size_bytes": 32781
+      "sha256": "95f5450338fc1a6bb7c134c518f92167db769065cdde39025a94c0bad352ee84",
+      "size_bytes": 33040
     },
     {
       "git_blob_id": "0d6cdd1d589ef1f4a0db685573d8c4c39e93732e",
@@ -2117,12 +2117,12 @@
       "size_bytes": 184807
     },
     {
-      "git_blob_id": "30ff4a82c9fc783ba9e42ab3a23921d02b3f4b50",
+      "git_blob_id": "9b921d33b0ea885013177fcc732eb2a72856adf8",
       "git_mode": "100644",
       "path": "release/0.9.0/audit-inputs.json",
       "purpose": "release governance, claims, review, and signed audit inputs",
-      "sha256": "5aba04c5cd716e5cc86374578fb433fdd8e9ec077b74b370febe6cbb844191ca",
-      "size_bytes": 22680
+      "sha256": "cfe89fcf88d8f6f27703f48913217b745e7c15e20eebd3c444b16b3cf6fb6d10",
+      "size_bytes": 22765
     },
     {
       "git_blob_id": "7e563049b65dc6761e76b7d0c96c1cc10bd5c0dc",
@@ -2373,6 +2373,14 @@
       "size_bytes": 2569
     },
     {
+      "git_blob_id": "d0d0e14a1b0f0cdb036c3631c022776de95a44cc",
+      "git_mode": "100644",
+      "path": "release/0.9.0/tool-inputs/pin-project-lite-0.2.19-license-2026-12-26.json",
+      "purpose": "locked software/toolchain input",
+      "sha256": "f5634ba4d1c63d69ce05aebf13d9a1a2b62c00d29219cac20b2571f152d3ec1c",
+      "size_bytes": 2514
+    },
+    {
       "git_blob_id": "66630a4ebfbd40b0c7e7d03e168f6b047130d7d9",
       "git_mode": "100644",
       "path": "release/0.9.0/tool-inputs/rustsec-2026-0041-0285-license-2026-09-29.json",
@@ -2509,12 +2517,12 @@
       "size_bytes": 260546
     },
     {
-      "git_blob_id": "421b5aa00a7fb1a27f215428f4b2f3805dbc9a2d",
+      "git_blob_id": "d364a5ff6cdfd11e366d62acaa531a9f030e08df",
       "git_mode": "100644",
       "path": "repo_work/freeze_audit_inputs.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "475291360a3d3c39e37b812be47228cc1bb17d85a964783005a9826149c3c650",
-      "size_bytes": 100596
+      "sha256": "59db17738aadafd5194c495aa3be4cb1dc6f05c8576531fa5bb9ca961be09f20",
+      "size_bytes": 100677
     },
     {
       "git_blob_id": "3f9fbb1f4e30f56c621929f9f115e83ebe76b2a7",
@@ -2557,12 +2565,12 @@
       "size_bytes": 74863
     },
     {
-      "git_blob_id": "ffe1f76536f1769462190029635753d7f97f6997",
+      "git_blob_id": "03e64f810ac881927f0a6b2c76f56320c5d69825",
       "git_mode": "100644",
       "path": "repo_work/qualification_artifacts.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "85995f4980c3d33e0dd37030289a9d038b3718c96a9d67f70c13deefbaf5e36e",
-      "size_bytes": 88047
+      "sha256": "c417bad01ba02778ab1d0b4f2302bbb7d9914154baf757050ae397c9be758e35",
+      "size_bytes": 88053
     },
     {
       "git_blob_id": "f0bf5de5ab17fa5776f1dfb604b1d19a2fa18418",
@@ -2685,12 +2693,12 @@
       "size_bytes": 54731
     },
     {
-      "git_blob_id": "ccfffff4e9f23cbe958f5c205ab0c9d4ffe67965",
+      "git_blob_id": "8ab1f06578d3b666b9f847081b104142c2e22a45",
       "git_mode": "100644",
       "path": "repo_work/tests/test_qualification_artifacts.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "07947def425b11ad416fcef717f49f8d2e82ac56b418dec7f2dd2200b7e23b08",
-      "size_bytes": 55018
+      "sha256": "26495dc817c4c03b71128eab558d35385fdcde3d505ba73ffeb6128871ab6bd5",
+      "size_bytes": 55081
     },
     {
       "git_blob_id": "968018e49e3c9997c1fc144d852bc048d3d41e20",
@@ -3231,25 +3239,25 @@
     },
     {
       "kind": "external_reference",
-      "line": 167,
+      "line": 168,
       "path": "docs/DEPENDENCY-POLICY.md",
       "url": "https://github.com/RustSec/advisory-db"
     },
     {
       "kind": "external_reference",
-      "line": 505,
+      "line": 506,
       "path": "docs/DEPENDENCY-POLICY.md",
       "url": "https://github.com/sepahead/NCP/commit/1bcfb190d4d9a2e0032f44e634854ff9ed19a0bd"
     },
     {
       "kind": "external_reference",
-      "line": 509,
+      "line": 510,
       "path": "docs/DEPENDENCY-POLICY.md",
       "url": "https://github.com/sepahead/NCP/blob/1bcfb190d4d9a2e0032f44e634854ff9ed19a0bd/evidence/implementation/task-ledger.v1.json"
     },
     {
       "kind": "external_reference",
-      "line": 515,
+      "line": 516,
       "path": "docs/DEPENDENCY-POLICY.md",
       "url": "https://github.com/sepahead/NCP/blob/1bcfb190d4d9a2e0032f44e634854ff9ed19a0bd/docs/handoff/NCP_V1_0_ECOSYSTEM_FINALIZATION_BLUEPRINT.md"
     },
@@ -4071,12 +4079,12 @@
       "size_bytes": 1260
     },
     {
-      "git_blob_id": "596e0073085031f531ab787eff6784bc9fb4177d",
+      "git_blob_id": "c2ecb74987029e579101a14f3172038ca3dbc9fa",
       "git_mode": "100644",
       "path": "docs/DEPENDENCY-POLICY.md",
       "purpose": "normative 0.9.0 release contract",
-      "sha256": "690bf37f1f6499b0995c4cb918821aa53a0a2665faa671218e584348a39da568",
-      "size_bytes": 32781
+      "sha256": "95f5450338fc1a6bb7c134c518f92167db769065cdde39025a94c0bad352ee84",
+      "size_bytes": 33040
     },
     {
       "git_blob_id": "9435b7605e786d371e99cda0559fd4fc9f632b8b",
