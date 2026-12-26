@@ -15,7 +15,7 @@ MAX_FILE_BYTES = 16 * 1024 * 1024
 ADAPTER = "galadriel-local-adapter"
 # The NCP 2 Rust core, which the adapter imports as `ncp` behind the `ncp-loop` feature.
 SDK_PACKAGE = "sepahead-ncp-core"
-SDK_VERSION = "2.0.0"
+SDK_VERSION = "2.0.0-rc.7"
 SDK_KEY = "ncp"
 FEATURE = "ncp-loop"
 # Earlier NCP packages, which must not reappear in the adapter's graph.

@@ -51,6 +51,9 @@ Before `1.0`, minor releases can contain breaking changes.
 
 ### Security
 
+- Raise `pin-project-lite` from yanked 0.2.17 to 0.2.19 in the root lock. Only
+  pin-project-lite's version and checksum change. Its license record continues the projection
+  chain; counts stay at 381 packages and 705 assignments.
 - Raise `tokio` from 1.53.1 to 1.54.1 in the root lock for RUSTSEC-2026-0386 (the safe
   `AsyncFd` constructors violate I/O safety). Only tokio's version and checksum change. The
   tokio license record continues the projection chain; counts stay at 381 packages and 705
@@ -58,6 +61,11 @@ Before `1.0`, minor releases can contain breaking changes.
 
 ### Changed
 
+- Update the independent `galadriel-local-adapter` NCP 2 pin from `sepahead-ncp-core` `2.0.0` at
+  `2e24ef5b89feb3f1e4f4972e290201d93e2d0a8d` (revision 4) to `2.0.0-rc.7` at
+  `51de40f4ba00d39da3d9f55898903bb7bde256dd` (revision 7 of the NCP 2 specification) in its
+  manifest, lockfile, source profile, source verifier, and documentation. The root workspace keeps
+  its separate NCP 1.0.0-rc.1 dependencies.
 - Move the independent `galadriel-local-adapter` from the `ncp-local` private-pipe owner to NCP 2:
   the `ncp-loop` feature and the `galadriel-ncp-loop` binary assess the recorded world transcripts
   of a CREBAIN NCP 2 loop run. They use the NCP 2 Rust core `sepahead-ncp-core` 2.0.0 at commit
