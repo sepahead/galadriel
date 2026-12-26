@@ -143,7 +143,7 @@ Neither lifecycle integrity nor transport authentication proves physical truth.
 
 The Neuro-Cybernetic Protocol (NCP) is optional.
 The independent local package assesses CREBAIN NCP 2 loop runs under `galadriel.scalar-nis-loop.v1`.
-Its `ncp-loop` feature selects the NCP 2 Rust core `sepahead-ncp-core` `2.0.0` at public revision `2e24ef5b89feb3f1e4f4972e290201d93e2d0a8d` (revision 4 of the NCP 2 specification).
+Its `ncp-loop` feature selects the NCP 2 Rust core `sepahead-ncp-core` `2.0.0-rc.7` at public revision `51de40f4ba00d39da3d9f55898903bb7bde256dd` (revision 7 of the NCP 2 specification).
 The seven-member root workspace uses its separate NCP 1.0.0-rc.1 candidate dependencies (wire 1.0).
 
 ```bash

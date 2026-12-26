@@ -93,20 +93,20 @@
       "size_bytes": 1508
     },
     {
-      "git_blob_id": "3c6c62999841967b470feea8c6840cb4d104570d",
+      "git_blob_id": "80010337f9105dce4086d1dd36b4fec084af4aab",
       "git_mode": "100644",
       "path": "AGENTS.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "c8685076832eeeb31fb8ea487e5e9ec6f1afb3dd5e8cd3cdf5cb5c90b91d4f76",
-      "size_bytes": 16213
+      "sha256": "e446e44585a775e76b3a8cbc5a8d7583819f263692475dbc44f6d4b193c2b20a",
+      "size_bytes": 16218
     },
     {
-      "git_blob_id": "f02f2e712d68a95095458cb6f8baac2b50d11936",
+      "git_blob_id": "27c9e6390afc1c738fb8de82efd2a4ea493b2bc5",
       "git_mode": "100644",
       "path": "CHANGELOG.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "83d8c80a0dfc58d142c3785ab4eb943bf521a460c770baa3e64265dce6d2b5e5",
-      "size_bytes": 69323
+      "sha256": "3a4eb5abf12dd964c8d1611f6e57084cef779931c94bfacd8cb5a662837ed3b1",
+      "size_bytes": 69732
     },
     {
       "git_blob_id": "93e56077732b34820e2594e8f61d5579b5f9849d",
@@ -189,12 +189,12 @@
       "size_bytes": 1074
     },
     {
-      "git_blob_id": "e28487c024b6827d7dfb294defd6d11b25c7b472",
+      "git_blob_id": "2fb287678e97464f4f9dbfd9b52997f149caf3ec",
       "git_mode": "100644",
       "path": "README.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "371482b92ca5f4520cfb569cd51d8d149ba1d4a77fff1185189be0ff4e6a9c4f",
-      "size_bytes": 18421
+      "sha256": "f1a6a0b9e286dfee5cb453c3e283e25e93a991191f4de573a822fa1596a9c72d",
+      "size_bytes": 18426
     },
     {
       "git_blob_id": "9435b7605e786d371e99cda0559fd4fc9f632b8b",
@@ -1069,28 +1069,28 @@
       "size_bytes": 3303
     },
     {
-      "git_blob_id": "7b9aceaf38a3cd417089517c71148daeecb01e52",
+      "git_blob_id": "e68e922c1b33cde78a6eaae311ad0d631bc8a69c",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/Cargo.lock",
       "purpose": "locked software/toolchain input",
-      "sha256": "6f9e249fbf8376242cef6b1e4d16ac3ae625e8615d4ff780a3b36444a7225cfe",
-      "size_bytes": 7598
+      "sha256": "748700bc5c045f7b4e494c12ef8237de645a5b910e98e859b59df3e4929a9a7a",
+      "size_bytes": 8048
     },
     {
-      "git_blob_id": "0dcd681c68cc60452cbda1eeebaca1ce58f31d3a",
+      "git_blob_id": "42945d2273defc666858125be840947d9adc8c89",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/Cargo.toml",
       "purpose": "Rust implementation, tests, manifests, schemas, and fuzz inputs",
-      "sha256": "9c88391e5e43a81f37ea3b178c0165e70e8989076457d002c91cb9b9aa54f0d0",
-      "size_bytes": 1071
+      "sha256": "3fdd36966c4bcfae84e2fc2a29372f3969bc1a7c5bc05e10fec885a657330a67",
+      "size_bytes": 1076
     },
     {
-      "git_blob_id": "edebd1bc3691551abcdfb65e8cbd30574884615c",
+      "git_blob_id": "7043dc5eb467e615916320215247d2bae23da25e",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/README.md",
       "purpose": "Rust implementation, tests, manifests, schemas, and fuzz inputs",
-      "sha256": "daa0ad5ed9a56b5ef50664863c61467e078cb561c68a59d6d77669b42f82da2d",
-      "size_bytes": 12405
+      "sha256": "f34b6d98175cabe383b7ef0c65e173e640ada9b7a17532e6ffbafbefe6bdc10c",
+      "size_bytes": 12415
     },
     {
       "git_blob_id": "dae242c3ef56e0112e7ce6679179676f210e5630",
@@ -1101,12 +1101,12 @@
       "size_bytes": 491
     },
     {
-      "git_blob_id": "51b9398c3dedfb88b91afe3e4d654b29b3745896",
+      "git_blob_id": "8f749f26d0cfc3eacfdb1691304a2971e8bda3a0",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/source-profile.json",
       "purpose": "independent experimental local-adapter source contract and verifier",
-      "sha256": "cafce69f6456113799c9832be373694f402ffc5eeaf7b611154a81298cebf028",
-      "size_bytes": 2232
+      "sha256": "7c63794877d0d3098f05136dc0b5ea0477a246bba5abf0a577f9ab5e7c4b2426",
+      "size_bytes": 2237
     },
     {
       "git_blob_id": "d35a54ddec4edfc4df07793f7198e1f41bed6613",
@@ -1285,12 +1285,12 @@
       "size_bytes": 12657
     },
     {
-      "git_blob_id": "ed6fcb861e74387ff9b2d04a0aa0ce09f6e32abd",
+      "git_blob_id": "e4bdd3a4257ac4c6f9705a5236863f139fe07109",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/verify_source.py",
       "purpose": "independent experimental local-adapter source contract and verifier",
-      "sha256": "f11491d80371ea81c52ab41d326505a95bd29c55cd3f7533d2f3c66e51188362",
-      "size_bytes": 10070
+      "sha256": "c0caedbcd091f8289188d0aef1de0dd86262535f8abc74c734f6048867c66959",
+      "size_bytes": 10075
     },
     {
       "git_blob_id": "23f487fc293060d3a6d4b786556266430feaacbb",
@@ -1653,11 +1653,11 @@
       "size_bytes": 32781
     },
     {
-      "git_blob_id": "708bbba06f3d3778a1f9e6dc70991d63e008e4da",
+      "git_blob_id": "0d6cdd1d589ef1f4a0db685573d8c4c39e93732e",
       "git_mode": "100644",
       "path": "docs/ECOSYSTEM-CONNECTIONS.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "a50c5ca9da0296fee49c437dd9c8dba72c9f191d73be630fc0479c5469fca09e",
+      "sha256": "1928f7493997d159692ad0b9b2c9f74fcde212c5291e38d23499c5414e2087e8",
       "size_bytes": 30867
     },
     {
