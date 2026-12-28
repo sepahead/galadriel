@@ -3,33 +3,38 @@
   <desc id="desc">A three-column diagram. The first column defines normalized innovation energy q sub i as y sub i transpose times S sub i inverse times y sub i. It compares the window sum Q sub n with a right-tail chi-squared reference having n times d degrees of freedom, and applies upper and lower cumulative sums H sub i equals max of zero and H sub i minus one plus x sub i minus mu minus k, and L sub i equals max of zero and L sub i minus one plus mu minus x sub i minus k. On the fusion core's degrees-of-freedom-three route, mu equals k and the lower arm stays zero. Other admitted degrees of freedom retain the general recurrence. The second column estimates every signed Pearson correlation. Its usable-edge threshold is the maximum of the configured correlation floor, gamma times the strongest pair correlation, and the family-adjusted one-sided Fisher threshold. Attribution requires one unique largest clique K with cardinality greater than half the channel count. Bridges, ties, conflicts, or an undefined pair remain insufficient. The Fisher reference assumes the declared independent and identically distributed bivariate-normal row model. Galadriel does not prove that declaration. The third column shows the deterministic conservative fusion rules and the SHA-256 assessment binding over the complete scope, release suite, and ordered observations. Invalid representation returns an error. An unavailable estimand produces insufficient evidence. Pairwise mutual information and partial information decomposition do not enter this fusion.</desc>
   <defs>
     <style>
-      text { font-family: Arial, Helvetica, sans-serif; fill: #102a43; }
-      .title { font-size: 34px; font-weight: 700; }
-      .subtitle { font-size: 19px; fill: #486581; }
+      text { font-family: Arial, Helvetica, sans-serif; fill: #2C3E50; }
+      .title { font-size: 34px; font-weight: 700; fill: #1F3F60; }
+      .subtitle { font-size: 19px; fill: #455666; }
       .section { font-size: 17px; font-weight: 700; letter-spacing: 1.3px; }
-      .node-title { font-size: 21px; font-weight: 700; }
-      .body { font-size: 17px; }
-      .small { font-size: 15px; fill: #486581; }
-      .equation { font-family: Menlo, Consolas, "Liberation Mono", monospace; font-size: 16px; }
-      .lane { fill: #fbfcfe; stroke: #d9e2ec; stroke-width: 2; rx: 18; }
+      .section-mag { fill: #916400; }
+      .section-con { fill: #1F6968; }
+      .section-fus { fill: #1F3F60; }
+      .node-title { font-size: 21px; font-weight: 700; fill: #1F3F60; }
+      .body { font-size: 17px; fill: #2C3E50; }
+      .small { font-size: 15px; fill: #596A73; }
+      .equation { font-family: Menlo, Consolas, "Liberation Mono", monospace; font-size: 16px; fill: #2C3E50; }
+      .lane { fill: #FCFBF7; stroke: #D2E0E2; stroke-width: 2; rx: 18; }
       .node { stroke-width: 2.2; rx: 14; }
-      .input { fill: #e9f2fb; stroke: #1769aa; }
-      .magnitude { fill: #fff2df; stroke: #b75d00; }
-      .consistency { fill: #e5f6f5; stroke: #007c83; }
-      .fusion { fill: #e9f2fb; stroke: #1769aa; }
-      .warning { fill: #fff0ef; stroke: #b42318; }
-      .arrow { fill: none; stroke: #243b53; stroke-width: 3; }
-      .arrowhead { fill: #243b53; }
-      .divider { stroke: #bcccdc; stroke-width: 1.8; }
-      .dot-orange { fill: #b75d00; }
-      .dot-teal { fill: #007c83; }
-      .dot-blue { fill: #1769aa; }
+      .input { fill: #EEF3F6; stroke: #1F3F60; }
+      .magnitude { fill: #F9F2E3; stroke: #916400; }
+      .consistency { fill: #EAF4F3; stroke: #1F6968; }
+      .fusion { fill: #EEF3F6; stroke: #1F3F60; }
+      .warning { fill: #F8ECEA; stroke: #743E37; }
+      .arrow { fill: none; stroke: #1F3F60; stroke-width: 3; }
+      .arrowhead { fill: #1F3F60; }
+      .divider { stroke: #D2E0E2; stroke-width: 1.8; }
+      .dot-orange { fill: #916400; }
+      .dot-teal { fill: #1F6968; }
+      .dot-blue { fill: #1F3F60; }
     </style>
   </defs>
 
-  <rect width="1660" height="1100" fill="#ffffff"/>
-  <text x="58" y="58" class="title">Detector mathematics and conservative decision algebra</text>
-  <text x="58" y="91" class="subtitle">The two core detector estimands remain distinct until one deterministic fusion step.</text>
+  <rect width="1660" height="1100" fill="#F7F3E9"/>
+  <text x="58" y="56" class="title">Detector mathematics and conservative decision algebra</text>
+  <text x="58" y="89" class="subtitle">The two core detector estimands remain distinct until one deterministic fusion step.</text>
+  <line x1="58" y1="107" x2="1605" y2="107" stroke="#D2E0E2" stroke-width="1.6"/>
+  <line x1="58" y1="107" x2="268" y2="107" stroke="#B28218" stroke-width="4"/>
 
   <rect x="55" y="125" width="1550" height="110" rx="14" class="node input"/>
   <text x="82" y="160" class="node-title">Admitted aligned rows</text>
@@ -37,7 +42,7 @@
   <text x="82" y="219" class="small">Representation and bounds are checked. Physical model adequacy, association correctness, and population assumptions are declared, not proved.</text>
 
   <rect x="45" y="270" width="500" height="715" rx="18" class="lane"/>
-  <text x="70" y="306" class="section" fill="#8a4700">A · PER-CHANNEL MAGNITUDE</text>
+  <text x="70" y="306" class="section section-mag">A · PER-CHANNEL MAGNITUDE</text>
 
   <rect x="70" y="335" width="450" height="135" rx="14" class="node magnitude"/>
   <text x="92" y="369" class="node-title">1. Normalize innovation energy</text>
@@ -71,7 +76,7 @@
   <text x="92" y="950" class="small">Attribution locates evidence; cause stays unclassified.</text>
 
   <rect x="580" y="270" width="500" height="715" rx="18" class="lane"/>
-  <text x="605" y="306" class="section" fill="#00656b">B · SIGNED CROSS-CHANNEL CONSISTENCY</text>
+  <text x="605" y="306" class="section section-con">B · SIGNED CROSS-CHANNEL CONSISTENCY</text>
 
   <rect x="605" y="335" width="450" height="135" rx="14" class="node consistency"/>
   <text x="627" y="369" class="node-title">1. Estimate every signed pair</text>
@@ -103,7 +108,7 @@
   <text x="627" y="901" class="small">Ties, bridges, conflicts, or invalid inputs → insufficient.</text>
 
   <rect x="1115" y="270" width="500" height="715" rx="18" class="lane"/>
-  <text x="1140" y="306" class="section" fill="#14568a">C · SEALED FUSION AND PROVENANCE</text>
+  <text x="1140" y="306" class="section section-fus">C · SEALED FUSION AND PROVENANCE</text>
 
   <rect x="1140" y="335" width="450" height="330" rx="14" class="node fusion"/>
   <text x="1162" y="369" class="node-title">Deterministic fusion of A and B</text>
@@ -140,5 +145,5 @@
   <path d="M823 258 L830 270 L837 258 Z" class="arrowhead"/>
 
   <rect x="55" y="1015" width="1550" height="60" rx="14" class="node warning"/>
-  <text x="80" y="1051" class="body"><tspan font-weight="700">Fail-closed boundary:</tspan> invalid representation returns an error; an unavailable estimand returns InsufficientEvidence; MI and PID never enter this fusion.</text>
+  <text x="80" y="1051" class="body"><tspan font-weight="700" fill="#743E37">Fail-closed boundary:</tspan> invalid representation returns an error; an unavailable estimand returns InsufficientEvidence; MI and PID never enter this fusion.</text>
 </svg>

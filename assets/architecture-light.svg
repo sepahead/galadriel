@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Galadriel: two advisory evidence paths</title>
+<desc id="desc">The full core validates comparable observations, computes magnitude and signed consistency, and returns a sealed advisory report. The scalar adapter uses magnitude only. Its current one-Visual NCP input retains insufficient evidence. Missingness is never zero. MI accompanies the unchanged report; PID remains offline. No path grants command authority.</desc>
+<defs>
+  <marker id="arrow-bronze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#916400"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1F6968"/></marker>
+</defs>
+<style>
+  text{font-family:Arial,Helvetica,sans-serif;fill:#2C3E50}
+  .title{font-family:Georgia,serif;font-size:38px;font-weight:700;fill:#1F3F60}
+  .subtitle{font-size:21px;fill:#455666}
+  .label-core{font-size:16px;letter-spacing:2px;font-weight:700;fill:#916400}
+  .label-scalar{font-size:16px;letter-spacing:2px;font-weight:700;fill:#1F6968}
+  .heading-core{font-size:24px;font-weight:700;fill:#1F3F60}
+  .heading-scalar{font-size:24px;font-weight:700;fill:#1F6968}
+  .body{font-size:20px;fill:#2C3E50}
+  .note{font-size:18.5px;fill:#455666}
+  .card-core{fill:#FCFBF7;stroke:#1F3F60;stroke-width:1.8}
+  .card-scalar{fill:#FCFBF7;stroke:#1F6968;stroke-width:1.8}
+  .inner-rule{stroke:#D2E0E2;stroke-width:1.2}
+  .edge-core{fill:none;stroke:#916400;stroke-width:2.5;marker-end:url(#arrow-bronze)}
+  .edge-scalar{fill:none;stroke:#1F6968;stroke-width:2.5;marker-end:url(#arrow-teal)}
+</style>
+<rect width="1200" height="860" fill="#F7F3E9"/>
+<text class="title"><tspan x="44" y="60">Galadriel’s Mirror</tspan></text>
+<text class="subtitle"><tspan x="44" y="99">Statistical evidence for inspection. No command authority.</tspan></text>
+<line x1="44" y1="122" x2="1156" y2="122" stroke="#D2E0E2" stroke-width="1.6"/>
+<line x1="44" y1="122" x2="224" y2="122" stroke="#B28218" stroke-width="4"/>
+
+<text class="label-core"><tspan x="44" y="162">01  FULL CORE · STANDALONE RUST</tspan></text>
+<rect x="44" y="184" width="340" height="202" rx="14" class="card-core"/>
+<text class="heading-core"><tspan x="66" y="224">Comparable inputs</tspan></text>
+<line x1="66" y1="240" x2="362" y2="240" class="inner-rule"/>
+<text class="body"><tspan x="66" y="272">One track · exact sequence</tspan><tspan x="66" y="301">Scope, frame, context, prior</tspan><tspan x="66" y="330">Fresh required modalities</tspan><tspan x="66" y="359">Signed common projection</tspan></text>
+
+<rect x="430" y="184" width="340" height="202" rx="14" class="card-core"/>
+<text class="heading-core"><tspan x="452" y="224">Two evidence layers</tspan></text>
+<line x1="452" y1="240" x2="748" y2="240" class="inner-rule"/>
+<text class="body"><tspan x="452" y="272">Magnitude: NIS + CUSUM</tspan><tspan x="452" y="301">Signed consistency</tspan><tspan x="452" y="330">Conservative fusion</tspan><tspan x="452" y="359">No mixed-frame fallback</tspan></text>
+
+<rect x="816" y="184" width="340" height="202" rx="14" class="card-core"/>
+<text class="heading-core"><tspan x="838" y="224">Sealed advisory report</tspan></text>
+<line x1="838" y1="240" x2="1134" y2="240" class="inner-rule"/>
+<text class="body"><tspan x="838" y="272">Exact scope + input binding</tspan><tspan x="838" y="301">Nominal, anomaly, or</tspan><tspan x="838" y="330">insufficient evidence</tspan><tspan x="838" y="359">Invalid input → error</tspan></text>
+
+<path class="edge-core" d="M391 285h31"/>
+<path class="edge-core" d="M777 285h31"/>
+
+<text class="label-scalar"><tspan x="44" y="432">02  SCALAR ADAPTER · OPTIONAL LOCAL NCP</tspan></text>
+<rect x="44" y="454" width="340" height="202" rx="14" class="card-scalar"/>
+<text class="heading-scalar"><tspan x="66" y="494">Actual body response</tspan></text>
+<line x1="66" y1="510" x2="362" y2="510" class="inner-rule"/>
+<text class="body"><tspan x="66" y="542">One Visual modality / entity</tspan><tspan x="66" y="571">NIS + degrees of freedom</tspan><tspan x="66" y="600">Exact plan, time, provenance</tspan><tspan x="66" y="629">No invented sensor channel</tspan></text>
+
+<rect x="430" y="454" width="340" height="202" rx="14" class="card-scalar"/>
+<text class="heading-scalar"><tspan x="452" y="494">Exploratory magnitude</tspan></text>
+<line x1="452" y1="510" x2="748" y2="510" class="inner-rule"/>
+<text class="body"><tspan x="452" y="542">Existing core engine</tspan><tspan x="452" y="571">32 samples + 2 modalities</tspan><tspan x="452" y="600">Named 64-sample window</tspan><tspan x="452" y="629">No signed-consistency layer</tspan></text>
+
+<rect x="816" y="454" width="340" height="202" rx="14" class="card-scalar"/>
+<text class="heading-scalar"><tspan x="838" y="494">Record-only result</tspan></text>
+<line x1="838" y1="510" x2="1134" y2="510" class="inner-rule"/>
+<text class="body"><tspan x="838" y="542">One Visual stays insufficient</tspan><tspan x="838" y="571">Missing active input retires</tspan><tspan x="838" y="600">Exact response held for ACK</tspan><tspan x="838" y="629">No calibrated posterior</tspan></text>
+
+<path class="edge-scalar" d="M391 555h31"/>
+<path class="edge-scalar" d="M777 555h31"/>
+
+<rect x="44" y="692" width="1112" height="132" rx="12" fill="#EFE9DB" stroke="#D2E0E2" stroke-width="1.5"/>
+<line x1="66" y1="692" x2="214" y2="692" stroke="#B28218" stroke-width="3.5"/>
+<text class="note"><tspan x="66" y="732">Separate research: optional MI accompanies the unchanged core verdict. PID remains an offline study.</tspan></text>
+<text class="note"><tspan x="66" y="766">Integrity is not producer authentication. Channel attribution does not identify intent or a physical cause.</tspan></text>
+<text class="note"><tspan x="66" y="800">The local adapter is a component interface. Installed ecosystem and research release gates remain open.</tspan></text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="1760" viewBox="0 0 520 1760" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Galadriel: two advisory evidence paths — mobile layout</title>
+<desc id="desc">The full core validates comparable observations, computes magnitude and signed consistency, and returns a sealed advisory report. The scalar adapter uses magnitude only. Its current one-Visual NCP input retains insufficient evidence. Missingness is never zero. MI accompanies the unchanged report; PID remains offline. No path grants command authority.</desc>
+<defs>
+  <marker id="arrow-bronze" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#916400"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1F6968"/></marker>
+</defs>
+<style>
+  text{font-family:Arial,Helvetica,sans-serif;fill:#2C3E50}
+  .title{font-family:Georgia,serif;font-size:38px;font-weight:700;fill:#1F3F60}
+  .subtitle{font-size:21px;fill:#455666}
+  .label-core{font-size:16px;letter-spacing:2px;font-weight:700;fill:#916400}
+  .label-scalar{font-size:16px;letter-spacing:2px;font-weight:700;fill:#1F6968}
+  .heading-core{font-size:24px;font-weight:700;fill:#1F3F60}
+  .heading-scalar{font-size:24px;font-weight:700;fill:#1F6968}
+  .body{font-size:20px;fill:#2C3E50}
+  .note{font-size:18.5px;fill:#455666}
+  .card-core{fill:#FCFBF7;stroke:#1F3F60;stroke-width:1.8}
+  .card-scalar{fill:#FCFBF7;stroke:#1F6968;stroke-width:1.8}
+  .inner-rule{stroke:#D2E0E2;stroke-width:1.2}
+  .edge-core{fill:none;stroke:#916400;stroke-width:2.5;marker-end:url(#arrow-bronze)}
+  .edge-scalar{fill:none;stroke:#1F6968;stroke-width:2.5;marker-end:url(#arrow-teal)}
+</style>
+<rect width="520" height="1760" fill="#F7F3E9"/>
+<text class="title"><tspan x="28" y="57">Galadriel’s Mirror</tspan></text>
+<text class="subtitle"><tspan x="28" y="96">Statistical evidence for inspection.</tspan><tspan x="28" y="125">No command authority.</tspan></text>
+<line x1="28" y1="146" x2="492" y2="146" stroke="#D2E0E2" stroke-width="1.6"/>
+<line x1="28" y1="146" x2="176" y2="146" stroke="#B28218" stroke-width="4"/>
+
+<text class="label-core"><tspan x="28" y="182">01  FULL CORE · STANDALONE</tspan></text>
+<rect x="28" y="201" width="464" height="181" rx="14" class="card-core"/>
+<text class="heading-core"><tspan x="50" y="239">Comparable inputs</tspan></text>
+<line x1="50" y1="254" x2="470" y2="254" class="inner-rule"/>
+<text class="body"><tspan x="50" y="284">One track · exact sequence</tspan><tspan x="50" y="312">Scope, frame, context, frozen prior</tspan><tspan x="50" y="340">Fresh required modalities</tspan><tspan x="50" y="368">Signed common projection</tspan></text>
+<path class="edge-core" d="M260 391v29"/>
+
+<rect x="28" y="432" width="464" height="181" rx="14" class="card-core"/>
+<text class="heading-core"><tspan x="50" y="470">Two evidence layers</tspan></text>
+<line x1="50" y1="485" x2="470" y2="485" class="inner-rule"/>
+<text class="body"><tspan x="50" y="515">Magnitude: NIS + CUSUM</tspan><tspan x="50" y="543">Signed consistency</tspan><tspan x="50" y="571">Conservative fusion</tspan><tspan x="50" y="599">No mixed-frame fallback</tspan></text>
+<path class="edge-core" d="M260 622v29"/>
+
+<rect x="28" y="663" width="464" height="181" rx="14" class="card-core"/>
+<text class="heading-core"><tspan x="50" y="701">Sealed advisory report</tspan></text>
+<line x1="50" y1="716" x2="470" y2="716" class="inner-rule"/>
+<text class="body"><tspan x="50" y="746">Exact scope + input binding</tspan><tspan x="50" y="774">Nominal, anomaly, or insufficiency</tspan><tspan x="50" y="802">Invalid input returns an error</tspan><tspan x="50" y="830">No causal or authority verdict</tspan></text>
+
+<text class="label-scalar"><tspan x="28" y="894">02  SCALAR · OPTIONAL LOCAL NCP</tspan></text>
+<rect x="28" y="916" width="464" height="181" rx="14" class="card-scalar"/>
+<text class="heading-scalar"><tspan x="50" y="954">Actual body response</tspan></text>
+<line x1="50" y1="969" x2="470" y2="969" class="inner-rule"/>
+<text class="body"><tspan x="50" y="999">One Visual modality per entity</tspan><tspan x="50" y="1027">NIS + degrees of freedom</tspan><tspan x="50" y="1055">Exact plan, time, source diagnostics</tspan><tspan x="50" y="1083">No invented sensor channel</tspan></text>
+<path class="edge-scalar" d="M260 1106v29"/>
+
+<rect x="28" y="1147" width="464" height="181" rx="14" class="card-scalar"/>
+<text class="heading-scalar"><tspan x="50" y="1185">Exploratory magnitude</tspan></text>
+<line x1="50" y1="1200" x2="470" y2="1200" class="inner-rule"/>
+<text class="body"><tspan x="50" y="1230">Existing core engine</tspan><tspan x="50" y="1258">32 samples + 2 modalities required</tspan><tspan x="50" y="1286">Named 64-sample window</tspan><tspan x="50" y="1314">One Visual stays insufficient</tspan></text>
+<path class="edge-scalar" d="M260 1337v29"/>
+
+<rect x="28" y="1378" width="464" height="150" rx="14" class="card-scalar"/>
+<text class="heading-scalar"><tspan x="50" y="1416">Record-only result</tspan></text>
+<line x1="50" y1="1431" x2="470" y2="1431" class="inner-rule"/>
+<text class="body"><tspan x="50" y="1461">Missing active input retires</tspan><tspan x="50" y="1489">Exact response retained for ACK</tspan><tspan x="50" y="1517">No calibrated posterior</tspan></text>
+
+<rect x="28" y="1556" width="464" height="176" rx="12" fill="#EFE9DB" stroke="#D2E0E2" stroke-width="1.5"/>
+<line x1="50" y1="1556" x2="176" y2="1556" stroke="#B28218" stroke-width="3.5"/>
+<text class="note"><tspan x="50" y="1592">MI accompanies the unchanged verdict.</tspan><tspan x="50" y="1621">PID remains an offline study.</tspan><tspan x="50" y="1650">Integrity does not authenticate a producer.</tspan><tspan x="50" y="1679">Attribution does not identify physical cause.</tspan><tspan x="50" y="1708">Installed and research release gates stay open.</tspan></text>
+</svg>
