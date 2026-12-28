@@ -396,6 +396,7 @@
         "CITATION.cff",
         "LICENSE*",
         "assets/*",
+        "assets/figures/*",
         "assets/archive/logos/**/*",
         "docs/**/*.md",
         "deploy/README.md",

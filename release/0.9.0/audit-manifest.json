@@ -189,12 +189,12 @@
       "size_bytes": 1074
     },
     {
-      "git_blob_id": "2fb287678e97464f4f9dbfd9b52997f149caf3ec",
+      "git_blob_id": "19c847d654b7a517c9276f6f77618e3d7098c208",
       "git_mode": "100644",
       "path": "README.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "f1a6a0b9e286dfee5cb453c3e283e25e93a991191f4de573a822fa1596a9c72d",
-      "size_bytes": 18426
+      "sha256": "3715691a908d62e78a5013abf903717ac8421674f91a8a207dc99bbd3cdfbf49",
+      "size_bytes": 18509
     },
     {
       "git_blob_id": "9435b7605e786d371e99cda0559fd4fc9f632b8b",
@@ -221,12 +221,12 @@
       "size_bytes": 1260
     },
     {
-      "git_blob_id": "104b9637ad733fdd011175e074121d6318be4013",
+      "git_blob_id": "132776abd119e9446fd1cdf01616f20e1352329c",
       "git_mode": "100644",
       "path": "agent-index.json",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "f46469b90834bdb4fdac87693cfc0890b8cba005746070ebc99bc4df62e005b9",
-      "size_bytes": 4914
+      "sha256": "732b8ed54292b8a7453cb7a90c8a358c91715b2b52ec4113e798f4944d400d38",
+      "size_bytes": 5272
     },
     {
       "git_blob_id": "691e51297e02d65ed397cc1ee82b0652f3179a5a",
@@ -669,6 +669,22 @@
       "size_bytes": 10725
     },
     {
+      "git_blob_id": "24a01f5d9988f7db29fb91e401e989a98df9e8eb",
+      "git_mode": "100644",
+      "path": "assets/figures/architecture.png",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "a37373f891b9930e321dbad276f41f1b0586a89ffdfa5a3c2a86a3231309ce9d",
+      "size_bytes": 472238
+    },
+    {
+      "git_blob_id": "27de89aee9b8171fddb3a474a7091869af8a3d2e",
+      "git_mode": "100644",
+      "path": "assets/figures/zoom-figures.tsv",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "5cd22f4f2cd3d54e58f4d60ab692237684dbb82add94302b4696f2142bc5b30a",
+      "size_bytes": 212
+    },
+    {
       "git_blob_id": "5877487e19de7956eef686ff98de9b97c7b7fd87",
       "git_mode": "100644",
       "path": "assets/galadriel-logo.svg",
@@ -715,6 +731,14 @@
       "purpose": "normative documentation, repository metadata, and operator tooling",
       "sha256": "65b255d38e23b329f579b86f6e4d175c18ae443b435fdd3bfaa6fecdb73a9608",
       "size_bytes": 12164
+    },
+    {
+      "git_blob_id": "e8ad516a5cd466e6db3a78e0feb2d5b2599ccd16",
+      "git_mode": "100644",
+      "path": "assets/zoom.svg",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "48a8945c01f45bbdca196fe82c3ffbc710a0cdccad7456147f1d0925233755da",
+      "size_bytes": 602
     },
     {
       "git_blob_id": "c8b06120e872993601d7d38855da811c5bf56464",
@@ -2117,12 +2141,12 @@
       "size_bytes": 184807
     },
     {
-      "git_blob_id": "9b921d33b0ea885013177fcc732eb2a72856adf8",
+      "git_blob_id": "adf8da7b0200d5f9df5ca71a00ecd19bdf9c9e54",
       "git_mode": "100644",
       "path": "release/0.9.0/audit-inputs.json",
       "purpose": "release governance, claims, review, and signed audit inputs",
-      "sha256": "cfe89fcf88d8f6f27703f48913217b745e7c15e20eebd3c444b16b3cf6fb6d10",
-      "size_bytes": 22765
+      "sha256": "d8e33e3da1444a0814a5b0e5339e227dc052b7287b34d6b18cc2df765816ac27",
+      "size_bytes": 22793
     },
     {
       "git_blob_id": "7e563049b65dc6761e76b7d0c96c1cc10bd5c0dc",
@@ -2517,12 +2541,12 @@
       "size_bytes": 260546
     },
     {
-      "git_blob_id": "d364a5ff6cdfd11e366d62acaa531a9f030e08df",
+      "git_blob_id": "72acf883a5ad22f1ad2016520ef54a2f84c70e7e",
       "git_mode": "100644",
       "path": "repo_work/freeze_audit_inputs.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "59db17738aadafd5194c495aa3be4cb1dc6f05c8576531fa5bb9ca961be09f20",
-      "size_bytes": 100677
+      "sha256": "307c2c012e623103abbbdd66562d47afa37c3f3f7443a4306197f8e2629996ff",
+      "size_bytes": 100708
     },
     {
       "git_blob_id": "3f9fbb1f4e30f56c621929f9f115e83ebe76b2a7",
@@ -2795,6 +2819,14 @@
       "purpose": "normative documentation, repository metadata, and operator tooling",
       "sha256": "7f90debc023f1a4c77855472afbc873f87413789ef7b5c45b3493c806eac2093",
       "size_bytes": 85829
+    },
+    {
+      "git_blob_id": "9e58eeb189d2904b2e206126bbb4a7725ee96aea",
+      "git_mode": "100755",
+      "path": "scripts/zoom_figures.py",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "f35f2a83c4070556cd81b1c67ffc83cf97d880bde46e4bf590606f6db95e3e3e",
+      "size_bytes": 8591
     }
   ],
   "audit_date": "2026-10-03",
@@ -2999,31 +3031,31 @@
     },
     {
       "kind": "external_reference",
-      "line": 12,
+      "line": 10,
       "path": "README.md",
       "url": "https://github.com/sepahead/galadriel/actions/workflows/ci.yml"
     },
     {
       "kind": "external_reference",
-      "line": 12,
+      "line": 10,
       "path": "README.md",
       "url": "https://github.com/sepahead/galadriel/actions/workflows/ci.yml/badge.svg"
     },
     {
       "kind": "external_reference",
-      "line": 13,
+      "line": 11,
       "path": "README.md",
       "url": "https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg"
     },
     {
       "kind": "external_reference",
-      "line": 14,
+      "line": 12,
       "path": "README.md",
       "url": "https://img.shields.io/badge/rust-1.89%2B-orange.svg"
     },
     {
       "kind": "external_reference",
-      "line": 15,
+      "line": 13,
       "path": "README.md",
       "url": "https://img.shields.io/badge/source%20state-unpublished%20candidate-orange.svg"
     },
@@ -3077,9 +3109,15 @@
     },
     {
       "kind": "external_reference",
-      "line": 39,
+      "line": 37,
       "path": "README.md",
       "url": "https://github.com/sepahead/galadriel.git"
+    },
+    {
+      "kind": "external_reference",
+      "line": 64,
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/architecture.png"
     },
     {
       "kind": "external_reference",

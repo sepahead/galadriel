@@ -2,8 +2,6 @@
   <img src="assets/galadriel-logo.svg" alt="Galadriel's Mirror: a shield with a red eye and three incoming sensor channels." width="200" height="200" />
 </p>
 
-<p align="center"><a href="assets/archive/logos/README.md">Logo design archive</a></p>
-
 # Galadriel's Mirror
 
 <p align="center"><strong>Advisory sensor-consistency monitoring for tampering research.</strong></p>
@@ -62,6 +60,8 @@ Its selected build graph excludes the optional PID and transport libraries.
   <source media="(max-width: 700px)" srcset="assets/architecture-mobile.svg">
   <img src="assets/architecture.svg" alt="Separate full-core and scalar-monitor paths validate evidence, retain insufficiency, and produce advisory reports without command authority." width="1200">
 </picture>
+
+<a href="https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/architecture.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 **Text alternative.** The full core validates a track, exact sequence, scope, and comparable sensor projections.
 Magnitude and signed-consistency evidence enter conservative fusion.

@@ -113,6 +113,7 @@ RELEASE_INPUTS = (
     "scripts/check_agent_index.py",
     "scripts/release_audit.py",
     "scripts/secure_deployment.py",
+    "scripts/zoom_figures.py",
     "repo_work/README.md",
     "repo_work/audit_tracked_files.py",
     "repo_work/build_task_dispositions.py",
