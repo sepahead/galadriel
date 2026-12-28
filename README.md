@@ -57,8 +57,11 @@ Its selected build graph excludes the optional PID and transport libraries.
 ## How evidence becomes a report
 
 <picture>
-  <source media="(max-width: 700px)" srcset="assets/architecture-mobile.svg">
-  <img src="assets/architecture.svg" alt="Separate full-core and scalar-monitor paths validate evidence, retain insufficiency, and produce advisory reports without command authority." width="1200">
+  <source media="(prefers-color-scheme: dark) and (max-width: 700px)" srcset="assets/architecture-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture.svg">
+  <source media="(prefers-color-scheme: light) and (max-width: 700px)" srcset="assets/architecture-mobile-light.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg">
+  <img src="assets/architecture-light.svg" alt="Separate full-core and scalar-monitor paths validate evidence, retain insufficiency, and produce advisory reports without command authority." width="1200">
 </picture>
 
 <a href="https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/architecture.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
@@ -71,7 +74,7 @@ Both paths preserve missingness and return advisory results.
 Optional mutual information (MI) accompanies the unchanged core report.
 Partial information decomposition (PID) remains an offline study.
 
-[Open the wide SVG](assets/architecture.svg) · [Open the mobile SVG](assets/architecture-mobile.svg) · [Read the detector mathematics](docs/STATISTICAL-CONTRACT.md)
+[Open the wide SVG (light)](assets/architecture-light.svg) · [Open the wide SVG (dark)](assets/architecture.svg) · [Open the mobile SVG (light)](assets/architecture-mobile-light.svg) · [Open the mobile SVG (dark)](assets/architecture-mobile.svg) · [Read the detector mathematics](docs/STATISTICAL-CONTRACT.md)
 
 The figures use native vector text and shapes.
 Open an original SVG for a larger view.
@@ -102,6 +105,14 @@ Its sign distinguishes positive agreement from negative correlation.
 A producer's projection declaration is provenance metadata, not cryptographic or physical proof.
 The detector never substitutes mixed native residuals when the common projection is absent.
 The [statistical contract](docs/STATISTICAL-CONTRACT.md) and [detector SVG](assets/detector-evidence.svg) define the complete calculation and fusion rules.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/detector-evidence-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/detector-evidence.svg">
+  <img src="assets/detector-evidence.svg" alt="Detector mathematics and conservative decision algebra: per-channel magnitude (NIS and two-arm CUSUM), signed cross-channel consistency consensus clique, deterministic fusion precedence, and immutable SHA-256 assessment binding." width="1200">
+</picture>
+
+<a href="https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/detector-evidence.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 ### Reading outcomes
 

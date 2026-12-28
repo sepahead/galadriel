@@ -189,12 +189,12 @@
       "size_bytes": 1074
     },
     {
-      "git_blob_id": "19c847d654b7a517c9276f6f77618e3d7098c208",
+      "git_blob_id": "d36f8bbcb8b1d8e61f70ff68c1d6db11229fa1be",
       "git_mode": "100644",
       "path": "README.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "3715691a908d62e78a5013abf903717ac8421674f91a8a207dc99bbd3cdfbf49",
-      "size_bytes": 18509
+      "sha256": "0b088ec7eb626ba6c509ced0b15389461e7dbd1d06774d2d9fe76bee9658c301",
+      "size_bytes": 19649
     },
     {
       "git_blob_id": "9435b7605e786d371e99cda0559fd4fc9f632b8b",
@@ -229,20 +229,36 @@
       "size_bytes": 5272
     },
     {
-      "git_blob_id": "691e51297e02d65ed397cc1ee82b0652f3179a5a",
+      "git_blob_id": "b5b9cfdd1f9de4b06aad8454ef3953e9d68c8f1e",
+      "git_mode": "100644",
+      "path": "assets/architecture-light.svg",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "9cd81f7907891edde8693b8bc2ff888333f899cf638106a12a2fcdee723b5659",
+      "size_bytes": 6139
+    },
+    {
+      "git_blob_id": "0ebbf833d2e16a56f35e629f85681eb97eafda7a",
+      "git_mode": "100644",
+      "path": "assets/architecture-mobile-light.svg",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "f44968b3ece27732e490e0d85fd65729dac2709b56f362737f0f248c79a69d60",
+      "size_bytes": 6067
+    },
+    {
+      "git_blob_id": "41cdf8ef5bf6ec05136df9a84e6396a2af4b3b66",
       "git_mode": "100644",
       "path": "assets/architecture-mobile.svg",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "fe552c5e728cfbeb7943778bb73733cacd360d238cb1596b82ed5383ef1b8283",
-      "size_bytes": 5528
+      "sha256": "8076170aa3210ddaa431af6fd20d9af756ba710b432f2759b2dd2c40b52e8229",
+      "size_bytes": 5959
     },
     {
-      "git_blob_id": "0cdd6665507443e457c10d8fcd724ddfb33fca7e",
+      "git_blob_id": "bd74d4280d613312f89ad89898a71dd2f0367e7a",
       "git_mode": "100644",
       "path": "assets/architecture.svg",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "df6eb505e39732febdb0fa81b533ea1981c4fddad0833381406e5d1d9293ee6b",
-      "size_bytes": 5598
+      "sha256": "dddbb4aa15038d1af030a37489933e36423cf5179421c919ba6afaa2893d3a8b",
+      "size_bytes": 6031
     },
     {
       "git_blob_id": "7fa8c90cd3a19b3a02e0d5f2ccd69e548686b2de",
@@ -661,28 +677,44 @@
       "size_bytes": 28563
     },
     {
-      "git_blob_id": "cabd4ee60a9736289291728468e4ca7e2ac4d10d",
+      "git_blob_id": "101a8cf913f2ba4e8d99c27668d8c596be9cdc4d",
+      "git_mode": "100644",
+      "path": "assets/detector-evidence-dark.svg",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "1b68e8ef2827a00ac635647ece446f179d6645a8f2a3faee6db89bbded2ae34e",
+      "size_bytes": 11066
+    },
+    {
+      "git_blob_id": "23b79da818f77d5ec32f96566c3209240248ed8a",
       "git_mode": "100644",
       "path": "assets/detector-evidence.svg",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "429091d0aef723a9f39931c409a773e4a17087bdb7cb2184c5ede4b76ab09c60",
-      "size_bytes": 10725
+      "sha256": "63bde6b98955f5141b06c11db6707363dadfef9771db8bf1044087b6e5b3dc55",
+      "size_bytes": 11066
     },
     {
-      "git_blob_id": "24a01f5d9988f7db29fb91e401e989a98df9e8eb",
+      "git_blob_id": "3534275617bc80e412776e954ca4c804aacbef95",
       "git_mode": "100644",
       "path": "assets/figures/architecture.png",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "a37373f891b9930e321dbad276f41f1b0586a89ffdfa5a3c2a86a3231309ce9d",
-      "size_bytes": 472238
+      "sha256": "dd3746741f30177c4572f8f89a2e5643a7cb006cb5a506bdd310bc93d05ad693",
+      "size_bytes": 463710
     },
     {
-      "git_blob_id": "27de89aee9b8171fddb3a474a7091869af8a3d2e",
+      "git_blob_id": "0e9503b3bbb416cb74d742d538a289b26e3d02a8",
+      "git_mode": "100644",
+      "path": "assets/figures/detector-evidence.png",
+      "purpose": "normative documentation, repository metadata, and operator tooling",
+      "sha256": "b3cf55fd8e02df1347649e295483cc7ab6a4e6c096bc4f4be56b0ff17828c9be",
+      "size_bytes": 606897
+    },
+    {
+      "git_blob_id": "807a0093f32b543ab97c19e611c66b79c505d24c",
       "git_mode": "100644",
       "path": "assets/figures/zoom-figures.tsv",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "5cd22f4f2cd3d54e58f4d60ab692237684dbb82add94302b4696f2142bc5b30a",
-      "size_bytes": 212
+      "sha256": "8ff32bf38aafd673df4d0671c15792ae5ad1fb2741691a4124995e0ee84a0f52",
+      "size_bytes": 339
     },
     {
       "git_blob_id": "5877487e19de7956eef686ff98de9b97c7b7fd87",
@@ -3043,6 +3075,12 @@
     },
     {
       "kind": "external_reference",
+      "line": 115,
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/detector-evidence.png"
+    },
+    {
+      "kind": "external_reference",
       "line": 11,
       "path": "README.md",
       "url": "https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg"
@@ -3061,49 +3099,49 @@
     },
     {
       "kind": "external_reference",
-      "line": 175,
+      "line": 186,
       "path": "README.md",
       "url": "https://github.com/sepahead/NCP/blob/main/local/modular/STATUS.md"
     },
     {
       "kind": "external_reference",
-      "line": 176,
+      "line": 187,
       "path": "README.md",
       "url": "https://github.com/sepahead/crebain/tree/main/integrations/ncp-force-ground-sensors"
     },
     {
       "kind": "external_reference",
-      "line": 180,
+      "line": 191,
       "path": "README.md",
       "url": "https://github.com/sepahead/crebain"
     },
     {
       "kind": "external_reference",
-      "line": 181,
+      "line": 192,
       "path": "README.md",
       "url": "https://github.com/sepahead/NCP"
     },
     {
       "kind": "external_reference",
-      "line": 182,
+      "line": 193,
       "path": "README.md",
       "url": "https://github.com/sepahead/pid-rs"
     },
     {
       "kind": "external_reference",
-      "line": 183,
+      "line": 194,
       "path": "README.md",
       "url": "https://github.com/sepahead/prisoma"
     },
     {
       "kind": "external_reference",
-      "line": 184,
+      "line": 195,
       "path": "README.md",
       "url": "https://github.com/sepahead/Paper2Brain"
     },
     {
       "kind": "external_reference",
-      "line": 185,
+      "line": 196,
       "path": "README.md",
       "url": "https://github.com/sepahead/haldir"
     },
@@ -3115,7 +3153,7 @@
     },
     {
       "kind": "external_reference",
-      "line": 64,
+      "line": 67,
       "path": "README.md",
       "url": "https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/architecture.png"
     },
