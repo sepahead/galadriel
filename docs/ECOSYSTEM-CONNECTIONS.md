@@ -36,7 +36,7 @@ retains the exact dated identities.
 
 The optional NCP 2 loop reader has a separate scope.
 [`galadriel-local-adapter`](../crates/galadriel-local-adapter/README.md#optional-ncp-2-loop-reader) invokes the actual scalar research detector on the recorded world transcripts of a CREBAIN NCP 2 loop run.
-Its `ncp-loop` feature uses the NCP 2 Rust core at revision 7 of the NCP 2 specification.
+Its `ncp-loop` feature uses the NCP 2 Rust core at revision 8 of the NCP 2 specification.
 It accepts only record-only assessment and checks each transcript, the state chain, and the manifest before ingestion.
 The pinned core and component tests do not establish reciprocal release qualification or remote deployment.
 The matrix below describes the 0.9.0 release cut on the NCP 1.0.0-rc.1 candidate pin.

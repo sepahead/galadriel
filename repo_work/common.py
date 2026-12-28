@@ -1478,6 +1478,31 @@ def _require_exact_rooted_entry_name(
     raise ReviewError(f"{label} path does not use the stored canonical spelling")
 
 
+def digest_open_file(descriptor: int, size: int, *, label: str) -> str:
+    """Hash exactly a previously bounded size without changing the file position.
+
+    One clock tick can cover several equal-size writes. Compare the bytes as
+    well as the metadata. Read from the descriptor, not a buffered reader.
+    """
+
+    if type(size) is not int or size < 0:
+        raise ReviewError(f"{label} has an invalid size")
+    digest = hashlib.sha256()
+    offset = 0
+    try:
+        while offset < size:
+            block = os.pread(descriptor, min(size - offset, 1024 * 1024), offset)
+            if not block:
+                raise ReviewError(f"{label} changed while it was read")
+            digest.update(block)
+            offset += len(block)
+        if os.pread(descriptor, 1, offset):
+            raise ReviewError(f"{label} changed while it was read")
+    except OSError as error:
+        raise ReviewError(f"{label} could not be checked") from error
+    return digest.hexdigest()
+
+
 def _digest_from_root_descriptor(
     root_descriptor: int,
     parts: tuple[str, ...],
@@ -1609,7 +1634,12 @@ def _digest_from_root_descriptor(
             if captured is not None:
                 captured.extend(block)
         after = rooted_path_identity(os.fstat(file_descriptor))
-        if total != before.size or after != before:
+        if (
+            total != before.size
+            or after != before
+            or digest_open_file(file_descriptor, total, label=label) != digest.hexdigest()
+            or rooted_path_identity(os.fstat(file_descriptor)) != before
+        ):
             raise ReviewError(f"{label} changed while it was read")
         for descriptor, expected in owned_directories:
             if rooted_path_identity(os.fstat(descriptor)) != expected:
@@ -1646,10 +1676,11 @@ def _verify_rooted_file_identity(
     *,
     label: str,
     expected_file: RootedPathIdentity,
+    expected_sha256: str,
     expected_directories: Mapping[str, RootedPathIdentity],
     max_directory_entries: int,
 ) -> None:
-    """Verify one touched file path without reading its bytes again."""
+    """Recheck the path and contents after capturing the full batch."""
 
     owned_directories: list[tuple[int, RootedPathIdentity]] = []
     file_descriptor = -1
@@ -1714,7 +1745,11 @@ def _verify_rooted_file_identity(
             or current_file != expected_file
         ):
             raise ReviewError(f"{label} changed during the transaction")
-        if rooted_path_identity(os.fstat(file_descriptor)) != expected_file:
+        if (
+            digest_open_file(file_descriptor, expected_file.size, label=label)
+            != expected_sha256
+            or rooted_path_identity(os.fstat(file_descriptor)) != expected_file
+        ):
             raise ReviewError(f"{label} changed during the transaction")
         for descriptor, expected in owned_directories:
             if rooted_path_identity(os.fstat(descriptor)) != expected:
@@ -1872,12 +1907,13 @@ def digest_rooted_regular_files(
             )
             digests.append(observation.digest)
 
-        for request, parts in validated:
+        for (request, parts), result in zip(validated, digests, strict=True):
             _verify_rooted_file_identity(
                 root_descriptor,
                 parts,
                 label=request.label,
                 expected_file=touched_files[request.relative],
+                expected_sha256=result.sha256,
                 expected_directories=touched_directories,
                 max_directory_entries=max_directory_entries,
             )
@@ -2082,12 +2118,13 @@ def read_rooted_regular_files(
                 )
             )
 
-        for request, parts in validated:
+        for (request, parts), result in zip(validated, captures, strict=True):
             _verify_rooted_file_identity(
                 root_descriptor,
                 parts,
                 label=request.label,
                 expected_file=touched_files[request.relative],
+                expected_sha256=result.sha256,
                 expected_directories=touched_directories,
                 max_directory_entries=max_directory_entries,
             )

@@ -152,10 +152,9 @@ Neither lifecycle integrity nor transport authentication proves physical truth.
 
 ## Selectable NCP integration
 
-The Neuro-Cybernetic Protocol (NCP) is optional.
-The independent local package assesses CREBAIN NCP 2 loop runs under `galadriel.scalar-nis-loop.v1`.
-Its `ncp-loop` feature selects the NCP 2 Rust core `sepahead-ncp-core` `2.0.0-rc.7` at public revision `51de40f4ba00d39da3d9f55898903bb7bde256dd` (revision 7 of the NCP 2 specification).
-The seven-member root workspace uses its separate NCP 1.0.0-rc.1 candidate dependencies (wire 1.0).
+The optional `ncp-loop` feature reads recorded CREBAIN simulations under `galadriel.scalar-nis-loop.v1`. It cannot command a world.
+This separate adapter uses [Neuro-Cybernetic Protocol (NCP) 2, specification revision 8](https://github.com/sepahead/NCP/tree/52716db0f7448b1caf7ddc1bb9ddd788d34f69a0) and `sepahead-ncp-core` `2.0.0-rc.8`.
+The root workspace still uses NCP `1.0.0-rc.1` (wire `1.0`).
 
 ```bash
 cargo build --locked \
@@ -183,7 +182,8 @@ Its advisory reports support cybersecurity experiments with possible sensor tamp
 Other applications can run without it. An anomaly does not prove an attack.
 Galadriel has no command authority.
 
-The [modular application guide](https://github.com/sepahead/NCP/blob/main/local/modular/STATUS.md) separates current components from the intended paper workflow.
+The [NCP 2 module map](https://github.com/sepahead/NCP/blob/3087c8233c88401b34c3b73125e8503fe4eca59a/docs/NCP-2-MODULES.md) shows who owns each simulation step and when the host must stop.
+The [earlier modular application guide](https://github.com/sepahead/NCP/blob/2eeab76a6607e8f57e1ad826dfcf3a9bbc32d7de/local/modular/STATUS.md) describes a separate workflow, not the `ncp-loop` feature.
 Monitoring CREBAIN's [typed sensor application](https://github.com/sepahead/crebain/tree/main/integrations/ncp-force-ground-sensors) requires a separately admitted Galadriel adapter.
 
 | Project | Relationship | Current limit |

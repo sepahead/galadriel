@@ -4130,6 +4130,57 @@ class ReviewToolsTest(unittest.TestCase):
             )
         self.assertGreater(swap_signature.stat().st_size, freeze.MAX_SIGNATURE_BYTES)
 
+    def test_descriptor_digest_checks_length_and_preserves_position(self) -> None:
+        path = self.root / "digest-source"
+        path.write_bytes(b"measure")
+        with path.open("rb", buffering=0) as source:
+            source.seek(2)
+            descriptor = source.fileno()
+            digest = common_helpers.digest_open_file
+            self.assertEqual(digest(descriptor, 7, label="input"), freeze.digest_bytes(b"measure"))
+            for size in (0, 6, 8):
+                with self.subTest(size=size), self.assertRaisesRegex(ReviewError, "changed"):
+                    digest(descriptor, size, label="input")
+            self.assertEqual(source.tell(), 2)
+        with self.assertRaisesRegex(ReviewError, "could not be checked"):
+            common_helpers.digest_open_file(-1, 1, label="input")
+
+    def test_bounded_regular_reader_compares_bytes_when_times_match(self) -> None:
+        path = self.root / "repeat-read"
+        contents = b"c" * (1024 * 1024) + b"1"
+        path.write_bytes(contents)
+        stable = path.stat()
+        real_pread = os.pread
+        offsets: list[int] = []
+
+        def read_chunk(descriptor: int, size: int, offset: int) -> bytes:
+            offsets.append(offset)
+            return real_pread(descriptor, size, offset)
+
+        def verify() -> bytes:
+            return freeze.read_bounded_regular_file(
+                path, len(contents), label="fixture", limit_label="fixture"
+            )
+
+        with mock.patch.object(freeze.os, "pread", side_effect=read_chunk):
+            self.assertEqual(verify(), contents)
+        self.assertEqual(offsets, [0, 1024 * 1024, len(contents)])
+
+        calls = 0
+
+        def update_after_first_read(_descriptor: int) -> os.stat_result:
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                path.write_bytes(contents[:-1] + b"2")
+            return stable
+
+        with (
+            mock.patch.object(freeze.os, "fstat", side_effect=update_after_first_read),
+            self.assertRaisesRegex(ReviewError, "changed while being read"),
+        ):
+            verify()
+
     def test_bounded_regular_reader_is_path_swap_safe_and_read_limited(self) -> None:
         path = self.root / "bounded-input"
         original = b"signed bytes"

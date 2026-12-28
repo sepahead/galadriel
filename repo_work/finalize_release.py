@@ -26,7 +26,7 @@ import tempfile
 from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from common import (
     SAFE_GIT_CONFIGURATION,
@@ -35,6 +35,7 @@ from common import (
     absolute_path_without_final_resolution,
     canonical_relative_parts,
     canonical_json,
+    digest_open_file,
     digest_rooted_tree,
     git,
     git_bounded_output,
@@ -1774,7 +1775,7 @@ def fsync_tree(root: Path) -> None:
             label="staged closure root",
         )
         tree = _walk_staged_tree(root_descriptor, synchronize=True)
-        if tree.get("") != root_identity:
+        if tree.entries.get("") != root_identity:
             raise ReviewError("staged closure root changed while it was flushed")
         if (
             _entry_identity(
@@ -1882,16 +1883,26 @@ def _same_renamed_root_identity(
     )
 
 
+class _StagedTree(NamedTuple):
+    """File bytes can change even when the file system reports the same times."""
+
+    entries: dict[str, RootedPathIdentity]
+    digests: dict[str, str]
+
+
 def _same_tree_after_root_rename(
-    staged: dict[str, RootedPathIdentity],
-    published: dict[str, RootedPathIdentity],
+    staged: _StagedTree,
+    published: _StagedTree,
 ) -> bool:
     """Compare a tree while allowing only its root ctime to change."""
 
-    if set(staged) != set(published):
+    if (
+        staged.digests != published.digests
+        or staged.entries.keys() != published.entries.keys()
+    ):
         return False
-    for relative, expected in staged.items():
-        observed = published[relative]
+    for relative, expected in staged.entries.items():
+        observed = published.entries[relative]
         if relative == "":
             if not _same_renamed_root_identity(observed, expected):
                 return False
@@ -2084,10 +2095,13 @@ def _walk_staged_tree(
     root_descriptor: int,
     *,
     synchronize: bool,
-) -> dict[str, RootedPathIdentity]:
+) -> _StagedTree:
     """Inspect one bounded staged tree and optionally flush every object."""
 
     identities: dict[str, RootedPathIdentity] = {}
+    digests: dict[str, str] = {}
+    # This routine also publishes the two archive assets (up to 2 GiB each).
+    remaining_bytes = MAX_QUALIFICATION_TIER_BYTES + MAX_QUALIFICATION_CONTROL_BYTES
     entry_count = 0
     verification_entry_count = 0
     directory_flags = _durability_descriptor_flags(directory=True)
@@ -2148,6 +2162,7 @@ def _walk_staged_tree(
         prefix: tuple[str, ...],
         expected_directory: RootedPathIdentity,
     ) -> None:
+        nonlocal remaining_bytes
         relative_directory = "/".join(prefix)
         directory_before = rooted_path_identity(os.fstat(descriptor))
         if directory_before != expected_directory or not stat.S_ISDIR(
@@ -2183,8 +2198,14 @@ def _walk_staged_tree(
                         or opened.links != 1
                     ):
                         raise ReviewError(f"staged closure file changed: {relative}")
+                    if not 0 <= opened.size <= remaining_bytes:
+                        raise ReviewError("staged output exceeds the aggregate byte limit")
+                    remaining_bytes -= opened.size
                     if synchronize:
                         os.fsync(child_descriptor)
+                    digests[relative] = digest_open_file(
+                        child_descriptor, opened.size, label=f"staged file {relative}"
+                    )
                     after = rooted_path_identity(os.fstat(child_descriptor))
                     if after != opened:
                         raise ReviewError(
@@ -2277,7 +2298,7 @@ def _walk_staged_tree(
     if not stat.S_ISDIR(root_identity.mode):
         raise ReviewError("staged closure root is not a directory")
     visit(root_descriptor, (), root_identity)
-    return identities
+    return _StagedTree(identities, digests)
 
 
 def _atomic_rename_no_replace_at(
@@ -2536,7 +2557,7 @@ def publish_staged_output(
             label="finalization staging",
         )
         synced_tree = _walk_staged_tree(staging_descriptor, synchronize=True)
-        if synced_tree.get("") != staging_identity:
+        if synced_tree.entries.get("") != staging_identity:
             raise ReviewError("finalization staging changed while it was flushed")
         if (
             _entry_identity(

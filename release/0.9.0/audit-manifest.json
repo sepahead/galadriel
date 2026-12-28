@@ -93,20 +93,20 @@
       "size_bytes": 1508
     },
     {
-      "git_blob_id": "2d92f677059b8e8d1c747b519667613d2c606cae",
+      "git_blob_id": "8d431ece05d8383dcda79410e3a570201fbb567d",
       "git_mode": "100644",
       "path": "AGENTS.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "9f937fba047ff17a2f900faf4611bd74f556b8e787fa87b81c49c1155cb303aa",
+      "sha256": "645c6f58c32f5d7f1ec4ba70b3f29799b7e6a4d66b0b29ed0db4473e569eb768",
       "size_bytes": 16791
     },
     {
-      "git_blob_id": "b36adcfb98e81de999603f88b2b3cffcbaa2ddb1",
+      "git_blob_id": "d6f4bf39406d2467b0bcfd7fa90ee4fc6e004b71",
       "git_mode": "100644",
       "path": "CHANGELOG.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "b2dc1ee392dfddd293773b35de589e02d7cb11b76281e33d2b36e35da83675f4",
-      "size_bytes": 69963
+      "sha256": "f29edb4acd4d26ebdba18cee142c5583c06894a6c9f56c9ea6b8f13c7a0a7214",
+      "size_bytes": 70523
     },
     {
       "git_blob_id": "93e56077732b34820e2594e8f61d5579b5f9849d",
@@ -189,12 +189,12 @@
       "size_bytes": 1074
     },
     {
-      "git_blob_id": "d36f8bbcb8b1d8e61f70ff68c1d6db11229fa1be",
+      "git_blob_id": "9f4170bdff276ee29ea5f990c814f45f13ebb99e",
       "git_mode": "100644",
       "path": "README.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "0b088ec7eb626ba6c509ced0b15389461e7dbd1d06774d2d9fe76bee9658c301",
-      "size_bytes": 19649
+      "sha256": "949e96fe1a2b3c02d2dbd938bf8a0e6ce22437d912bd2153537dfab359d764ea",
+      "size_bytes": 19840
     },
     {
       "git_blob_id": "9435b7605e786d371e99cda0559fd4fc9f632b8b",
@@ -1125,28 +1125,28 @@
       "size_bytes": 3303
     },
     {
-      "git_blob_id": "e68e922c1b33cde78a6eaae311ad0d631bc8a69c",
+      "git_blob_id": "d045c057173500c1c60072cd3b3c8543ff75b1e5",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/Cargo.lock",
       "purpose": "locked software/toolchain input",
-      "sha256": "748700bc5c045f7b4e494c12ef8237de645a5b910e98e859b59df3e4929a9a7a",
+      "sha256": "46ae62125cd04e50ab27ec1f042c40bc0a159fea52871e18fcc9a0d799dd55c9",
       "size_bytes": 8048
     },
     {
-      "git_blob_id": "42945d2273defc666858125be840947d9adc8c89",
+      "git_blob_id": "fa499de521065eecf7a62bcc6afe8408796e24de",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/Cargo.toml",
       "purpose": "Rust implementation, tests, manifests, schemas, and fuzz inputs",
-      "sha256": "3fdd36966c4bcfae84e2fc2a29372f3969bc1a7c5bc05e10fec885a657330a67",
+      "sha256": "0cc6085b5e1e38289fe02a59e26fbd08f282908cbf58e6d183752ed812c1c1a5",
       "size_bytes": 1076
     },
     {
-      "git_blob_id": "7043dc5eb467e615916320215247d2bae23da25e",
+      "git_blob_id": "815a5f0bc0fd80cae9b9cc0b978412cb911a646e",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/README.md",
       "purpose": "Rust implementation, tests, manifests, schemas, and fuzz inputs",
-      "sha256": "f34b6d98175cabe383b7ef0c65e173e640ada9b7a17532e6ffbafbefe6bdc10c",
-      "size_bytes": 12415
+      "sha256": "05ad52c5411b97529675475164ba651facd0cd3c9a263e235533528c8165ac58",
+      "size_bytes": 12756
     },
     {
       "git_blob_id": "dae242c3ef56e0112e7ce6679179676f210e5630",
@@ -1157,11 +1157,11 @@
       "size_bytes": 491
     },
     {
-      "git_blob_id": "8f749f26d0cfc3eacfdb1691304a2971e8bda3a0",
+      "git_blob_id": "402c5d57db6d04c3ff4b0e5bce1d52e1c4688c6e",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/source-profile.json",
       "purpose": "independent experimental local-adapter source contract and verifier",
-      "sha256": "7c63794877d0d3098f05136dc0b5ea0477a246bba5abf0a577f9ab5e7c4b2426",
+      "sha256": "797288cf0d5cee66e627f8eebdb9dd0c44c26567f9762ef0ca56745fb77f0b85",
       "size_bytes": 2237
     },
     {
@@ -1189,12 +1189,12 @@
       "size_bytes": 17513
     },
     {
-      "git_blob_id": "3d616179b4b17dd0021c6630e8ae7f284965fc0a",
+      "git_blob_id": "ad5b3301f75658a3d6bb76bb204d7555ccd16dca",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/test_verify_source.py",
       "purpose": "independent experimental local-adapter source contract and verifier",
-      "sha256": "c54cab93d87acbded3c012f5986048b24f35f801059922e25ac8fab1b7855556",
-      "size_bytes": 7652
+      "sha256": "b6e25ac95c36b98c5aaf36e2d74d572c79eeebce1b6272ce6b616e17bd149f9e",
+      "size_bytes": 8996
     },
     {
       "git_blob_id": "3270a1a0c11d440118e7fcc053d0cdfb5bca1b8e",
@@ -1325,12 +1325,12 @@
       "size_bytes": 45226
     },
     {
-      "git_blob_id": "42e46383d0af10017eecad6cd1e64546502a5754",
+      "git_blob_id": "59ceb2c601da94378a1fb2ff73eb28e50023b83f",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/tests/ncp_loop.rs",
       "purpose": "Rust implementation, tests, manifests, schemas, and fuzz inputs",
-      "sha256": "8bc86a4f8f2945564b71e5cddc531089b5c4074f4314c63b36a5b1e37d2b0945",
-      "size_bytes": 7324
+      "sha256": "768f6e4c79d2d1ef75ab9f2d542e8c29f668956d2009de2b57d103f9de11a39d",
+      "size_bytes": 11253
     },
     {
       "git_blob_id": "c3a9f2c99905db762b0ddacd8f9990897629bbd1",
@@ -1341,12 +1341,12 @@
       "size_bytes": 12657
     },
     {
-      "git_blob_id": "e4bdd3a4257ac4c6f9705a5236863f139fe07109",
+      "git_blob_id": "5fe8eb8967be1e559c8e37f8239200e8a0b6e749",
       "git_mode": "100644",
       "path": "crates/galadriel-local-adapter/verify_source.py",
       "purpose": "independent experimental local-adapter source contract and verifier",
-      "sha256": "c0caedbcd091f8289188d0aef1de0dd86262535f8abc74c734f6048867c66959",
-      "size_bytes": 10075
+      "sha256": "39a36c8b7a013534b808271cdf263ece00f7acc08845f04697dda4f1f0130382",
+      "size_bytes": 10821
     },
     {
       "git_blob_id": "23f487fc293060d3a6d4b786556266430feaacbb",
@@ -1709,11 +1709,11 @@
       "size_bytes": 33040
     },
     {
-      "git_blob_id": "0d6cdd1d589ef1f4a0db685573d8c4c39e93732e",
+      "git_blob_id": "ebfde8ae2b877d9e833ddfbc8b81536967f47e22",
       "git_mode": "100644",
       "path": "docs/ECOSYSTEM-CONNECTIONS.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "1928f7493997d159692ad0b9b2c9f74fcde212c5291e38d23499c5414e2087e8",
+      "sha256": "a2dea95345164b28f6e5eeca8992dfd3ed15f141f15cb06363385440348bad1d",
       "size_bytes": 30867
     },
     {
@@ -2557,28 +2557,28 @@
       "size_bytes": 5423
     },
     {
-      "git_blob_id": "338f1cf70b5d8bdd7f4f2f5d74f3f588fdf0cc89",
+      "git_blob_id": "8aabd8d0921b8a660233670800ea67d28e7f26cc",
       "git_mode": "100644",
       "path": "repo_work/common.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "58a318cfcae54e2481e9b7a027755ce20d3470939c2930a12696cf7053929e98",
-      "size_bytes": 98825
+      "sha256": "b5b623299812dade4c6d0f4553cc0b0eb878956aa1ffc13f707fd0f05290dcc1",
+      "size_bytes": 100345
     },
     {
-      "git_blob_id": "95cfff4eb62938bafd64600a264afa939d43b3b7",
+      "git_blob_id": "b437d4e8d3709482ec0cf6e9d7f37b46c53cc434",
       "git_mode": "100644",
       "path": "repo_work/finalize_release.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "71421b697d19dbf9f5736ff2ef0fc7b446bf67830d1f84ac9e45a8a1e11026e5",
-      "size_bytes": 260546
+      "sha256": "8468a9d6049269f6899743d67b57c05af8c654b975a0e5ce7befc8b5fbd51fba",
+      "size_bytes": 261452
     },
     {
-      "git_blob_id": "72acf883a5ad22f1ad2016520ef54a2f84c70e7e",
+      "git_blob_id": "d65884fb025cbef16d863e5fe2e40b4ca3ad3d29",
       "git_mode": "100644",
       "path": "repo_work/freeze_audit_inputs.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "307c2c012e623103abbbdd66562d47afa37c3f3f7443a4306197f8e2629996ff",
-      "size_bytes": 100708
+      "sha256": "2cbe36cd40661668f5254dd9b7a89d65c3140bf697d2127e7c5a87638941d133",
+      "size_bytes": 101362
     },
     {
       "git_blob_id": "3f9fbb1f4e30f56c621929f9f115e83ebe76b2a7",
@@ -2765,12 +2765,12 @@
       "size_bytes": 12931
     },
     {
-      "git_blob_id": "5556771f392a61e9c93a5af9712d4b1c4ce657a2",
+      "git_blob_id": "bcdf51771074d8494798bc28274d0b1a0f12ae34",
       "git_mode": "100644",
       "path": "repo_work/tests/test_release_assurance.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "2834d53ebbdb8ddb1aa7903527ce42d52d39b9d34de7df0014e01e8f602d245b",
-      "size_bytes": 298685
+      "sha256": "d0d1e72e72d53204726cfe2b6e91966a7f97242ebc8fc0b4fd08211f372ad95e",
+      "size_bytes": 300611
     },
     {
       "git_blob_id": "bf7c1a3caa4c775b4addca1e762a7bc627dfa251",
@@ -2781,12 +2781,12 @@
       "size_bytes": 12774
     },
     {
-      "git_blob_id": "f1ced1d33384bfc4bac5c5cb8d8df8dc9e1801f3",
+      "git_blob_id": "c735d34f2985c8da419d75ab4dc95abd8f518fbc",
       "git_mode": "100644",
       "path": "repo_work/tests/test_review_tools.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "d0f0e18f4b355538d3b7600a9a1859c91e4c4079db846c11836118bf5f085ea5",
-      "size_bytes": 228772
+      "sha256": "c0c623ddc994e7b74d19af19eb1de419ac0828ba06c6801269d7567ea5ed8030",
+      "size_bytes": 230882
     },
     {
       "git_blob_id": "6ddc9e9c9536ebfff98a52ff712a7888e9fa7b2d",
@@ -3099,9 +3099,21 @@
     },
     {
       "kind": "external_reference",
+      "line": 156,
+      "path": "README.md",
+      "url": "https://github.com/sepahead/NCP/tree/52716db0f7448b1caf7ddc1bb9ddd788d34f69a0"
+    },
+    {
+      "kind": "external_reference",
+      "line": 185,
+      "path": "README.md",
+      "url": "https://github.com/sepahead/NCP/blob/3087c8233c88401b34c3b73125e8503fe4eca59a/docs/NCP-2-MODULES.md"
+    },
+    {
+      "kind": "external_reference",
       "line": 186,
       "path": "README.md",
-      "url": "https://github.com/sepahead/NCP/blob/main/local/modular/STATUS.md"
+      "url": "https://github.com/sepahead/NCP/blob/2eeab76a6607e8f57e1ad826dfcf3a9bbc32d7de/local/modular/STATUS.md"
     },
     {
       "kind": "external_reference",

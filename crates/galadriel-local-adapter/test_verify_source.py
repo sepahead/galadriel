@@ -15,14 +15,11 @@ ROOT = COMPONENT.parents[1]
 def fixture():
     profile = verifier.document(COMPONENT / "source-profile.json")
     load = lambda p: tomllib.loads(verifier.read(p).decode())
-    values = [profile, load(ROOT / "Cargo.toml"), load(COMPONENT / "Cargo.toml"), load(ROOT / "Cargo.lock"), load(COMPONENT / "Cargo.lock"), load(COMPONENT / "deny.toml")]
-    # The synthetic positive represents the intended public pin, never sibling authority.
-    sdk = profile["sdk"]
-    values[2]["dependencies"][verifier.SDK_KEY] = {"package": verifier.SDK_PACKAGE, "version": f"={verifier.SDK_VERSION}", "git": sdk["repository"], "rev": sdk["revision"], "optional": True}
-    for package in values[4]["package"]:
-        if package["name"] == verifier.SDK_PACKAGE:
-            package["source"] = verifier.sdk_source(profile)
-    return values
+    # Do not repair a stale manifest or lock in the positive control.
+    return [
+        profile, load(ROOT / "Cargo.toml"), load(COMPONENT / "Cargo.toml"),
+        load(ROOT / "Cargo.lock"), load(COMPONENT / "Cargo.lock"), load(COMPONENT / "deny.toml"),
+    ]
 
 
 def graph(native):
@@ -31,6 +28,8 @@ def graph(native):
     names = ["galadriel-local-adapter", "galadriel-core"] + ([sdk] if native else [])
     packages = [{"id": name, "name": name, "version": verifier.SDK_VERSION if name == sdk else "0.9.0", "source": verifier.sdk_source(profile) if name == sdk else None, "manifest_path": str(COMPONENT / "Cargo.toml" if name == "galadriel-local-adapter" else COMPONENT.parent / name / "Cargo.toml")} for name in names]
     nodes = [{"id": name, "features": [verifier.FEATURE] if native and index == 0 else [], "deps": [{"pkg": dependency} for dependency in names[1:]] if index == 0 else []} for index, name in enumerate(names)]
+    if native:
+        nodes[0]["deps"][-1].update(name=verifier.SDK_KEY, dep_kinds=[{"kind": None, "target": None}])
     return {"packages": packages, "workspace_members": names[:1], "resolve": {"root": names[0], "nodes": nodes}}
 
 
@@ -62,6 +61,38 @@ class SourcePolicyTests(unittest.TestCase):
                 mutate(values)
                 with self.assertRaises(ValueError):
                     verifier.check_manifests(*values)
+
+    def test_stale_or_duplicate_locked_sdk_rejects(self):
+        for change in ("version", "duplicate"):
+            with self.subTest(change=change):
+                values = fixture()
+                locked = values[4]["package"]
+                sdk = next(p for p in locked if p["name"] == verifier.SDK_PACKAGE)
+                if change == "version":
+                    sdk["version"] = "0.0.0"
+                else:
+                    locked.append({"name": verifier.SDK_PACKAGE, "version": sdk["version"]})
+                with self.assertRaisesRegex(ValueError, "Native lock SDK version"):
+                    verifier.check_manifests(*values)
+
+    def test_the_sdk_must_be_the_direct_runtime_import(self):
+        for change in ("alias", "transitive", "dev", "target", "duplicate"):
+            with self.subTest(change=change):
+                value = graph(True)
+                root, core, _ = value["resolve"]["nodes"]
+                edge = root["deps"][-1]
+                if change == "alias":
+                    edge["name"] = "other"
+                elif change == "transitive":
+                    core["deps"].append(root["deps"].pop())
+                elif change == "dev":
+                    edge["dep_kinds"][0]["kind"] = "dev"
+                elif change == "target":
+                    edge["dep_kinds"][0]["target"] = "cfg(test)"
+                else:
+                    root["deps"].append(copy.deepcopy(edge))
+                with self.assertRaisesRegex(ValueError, "Direct SDK|Normal SDK"):
+                    verifier.check_graph(value, fixture()[0], COMPONENT, native=True)
 
     def test_pure_and_native_graphs_are_distinct(self):
         for native in [False, True]:

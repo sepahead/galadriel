@@ -113,7 +113,7 @@ Galadriel has no ROS binding, Haldir runtime edge, or command-authority path.
 
 The independent `galadriel-local-adapter` workspace remains excluded from root Cargo commands.
 Its default library has no NCP dependency.
-Its optional `ncp-loop` feature uses only the NCP 2 core `sepahead-ncp-core` `2.0.0-rc.7` at `51de40f4ba00d39da3d9f55898903bb7bde256dd`.
+Its optional `ncp-loop` feature uses only the NCP 2 core `sepahead-ncp-core` `2.0.0-rc.8` at `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0`.
 Use its explicit manifest path and separate source gate.
 Do not replace either immutable dependency with a sibling path or broad compatibility tunnel.
 

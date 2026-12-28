@@ -15,7 +15,7 @@ MAX_FILE_BYTES = 16 * 1024 * 1024
 ADAPTER = "galadriel-local-adapter"
 # The NCP 2 Rust core, which the adapter imports as `ncp` behind the `ncp-loop` feature.
 SDK_PACKAGE = "sepahead-ncp-core"
-SDK_VERSION = "2.0.0-rc.7"
+SDK_VERSION = "2.0.0-rc.8"
 SDK_KEY = "ncp"
 FEATURE = "ncp-loop"
 # Earlier NCP packages, which must not reappear in the adapter's graph.
@@ -99,6 +99,8 @@ def check_manifests(profile, root, manifest, root_lock, native_lock, policy):
     require(manifest["dependencies"].get(SDK_KEY) == expected, "Native SDK must use the exact public Git pin; sibling construction is not admissible")
     require(not any(name in manifest["dependencies"] for name in RETIRED), "An earlier NCP package is a dependency")
     require(git_packages(native_lock) == {SDK_PACKAGE: sdk_source(profile)}, "Native lock Git source")
+    locked = [p for p in native_lock["package"] if p["name"] == SDK_PACKAGE]
+    require(len(locked) == 1 and locked[0].get("version") == SDK_VERSION, "Native lock SDK version")
     require(policy["advisories"].get("ignore") == [], "Native policy cannot inherit unrelated exceptions")
     require(policy["sources"]["unknown-git"] == "deny", "Unknown Git source policy")
     require(policy["sources"]["allow-git"] == [sdk["repository"]], "Native Git allowlist")
@@ -127,7 +129,15 @@ def check_graph(metadata: dict, profile: dict, component: Path, *, native: bool)
     names = {packages[key]["name"] for key in reached}
     forbidden = {name for name in names if name.startswith(("pid-", "zenoh", "tokio") + RETIRED)}
     require(not forbidden, "Native graph acquired an unrelated runtime dependency")
-    require((SDK_PACKAGE in names) is native, "Native feature graph mismatch")
+    sdk_ids = [key for key in reached if packages[key]["name"] == SDK_PACKAGE]
+    require(len(sdk_ids) == int(native), "Native feature graph mismatch")
+    # A transitive or test-only dependency does not establish the runtime import.
+    edges = [dep for dep in nodes[root]["deps"] if dep.get("name") == SDK_KEY or dep["pkg"] in sdk_ids]
+    require(len(edges) == int(native), "Direct SDK edge count")
+    if native:
+        edge = edges[0]
+        require(edge.get("name") == SDK_KEY and edge["pkg"] == sdk_ids[0], "Direct SDK import")
+        require(edge.get("dep_kinds") == [{"kind": None, "target": None}], "Normal SDK dependency required")
     require("galadriel-core" in names, "Actual core is absent")
     for key in reached:
         package = packages[key]

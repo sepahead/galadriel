@@ -21,6 +21,7 @@ from check_public_api import bounded_diagnostic, release_tool_environment
 from common import (
     ReviewError,
     assert_no_replace_refs,
+    digest_open_file,
     canonical_relative_parts,
     canonical_json,
     git,
@@ -612,12 +613,18 @@ def _read_rooted_regular_file(
                 raise ReviewError(f"{label} grew while it was read")
             chunks.append(block)
         after = os.fstat(file_descriptor)
-        if total != before.st_size or _file_identity(after) != identity:
+        document = b"".join(chunks)
+        if (
+            total != before.st_size
+            or _file_identity(after) != identity
+            or digest_open_file(file_descriptor, total, label=label) != digest_bytes(document)
+            or _file_identity(os.fstat(file_descriptor)) != identity
+        ):
             raise ReviewError(f"{label} changed while it was read")
         for descriptor, expected in owned_directories:
             if _file_identity(os.fstat(descriptor)) != expected:
                 raise ReviewError(f"{label} path changed while it was read")
-        return RootedRead(b"".join(chunks), identity)
+        return RootedRead(document, identity)
     except ReviewError:
         raise
     except OSError as error:
@@ -846,8 +853,11 @@ def read_bounded_regular_file(
         if len(data) > max_bytes:
             raise ReviewError(f"{label} exceeds the {limit_label} limit")
         after = os.fstat(handle.fileno())
-        if len(data) != before.st_size or _file_identity(after) != _file_identity(
-            before
+        if (
+            len(data) != before.st_size
+            or _file_identity(after) != _file_identity(before)
+            or digest_open_file(handle.fileno(), len(data), label=label) != digest_bytes(data)
+            or _file_identity(os.fstat(handle.fileno())) != _file_identity(before)
         ):
             raise ReviewError(f"{label} changed while being read")
         return data
@@ -962,7 +972,12 @@ def digest_bounded_handoff_file(
                 raise ReviewError("handoff inventory exceeds the aggregate byte limit")
             digest.update(block)
         after = os.fstat(handle.fileno())
-        if size != before.st_size or _file_identity(after) != _file_identity(before):
+        if (
+            size != before.st_size
+            or _file_identity(after) != _file_identity(before)
+            or digest_open_file(handle.fileno(), size, label=relative) != digest.hexdigest()
+            or _file_identity(os.fstat(handle.fileno())) != _file_identity(before)
+        ):
             raise ReviewError(f"handoff regular file changed while read: {relative}")
         return digest.hexdigest(), size
 

@@ -41,6 +41,15 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 #[test]
+fn the_compiled_ncp_core_matches_the_source_profile() {
+    let profile: Value = serde_json::from_str(include_str!("../source-profile.json")).unwrap();
+    let version = profile["sdk"]["version"].as_str().unwrap();
+    assert_eq!(profile["sdk"]["name"], "sepahead-ncp-core");
+    assert_eq!(ncp::IMPLEMENTATION, format!("ncp-rust/{version}"));
+    assert_eq!(ncp::PROTOCOL, 2);
+}
+
+#[test]
 fn a_clean_run_is_evaluated_at_every_step_and_never_more_than_insufficient() {
     let report = assess_run(&fixture("loop-1x1")).unwrap();
     assert_eq!(report["schema"], "galadriel.ncp-loop.assessment.v1");
@@ -117,6 +126,94 @@ fn each_world_and_drone_is_assessed_separately() {
         let name = world["transcript"].as_str().unwrap();
         let bytes = fs::read(fixture("loop-2x3").join(name)).unwrap();
         assert_eq!(world["transcript_sha256"], hex(&Sha256::digest(&bytes)));
+    }
+}
+
+// Derive a small historical-format control from a copy. A changed opening
+// changes the identity referenced by every later request and response.
+fn rewrite_opening(path: &Path, legacy: bool, nonce: Option<Value>) {
+    use ncp::transcript::{read, FILE_MAGIC_V1, RECEIVED, SENT};
+    let records = read(path).unwrap().records;
+    let mut bytes = FILE_MAGIC_V1.to_vec();
+    let tap = (!legacy).then(|| {
+        fs::remove_file(path).unwrap();
+        ncp::Tap::create(path).unwrap()
+    });
+    let mut previous = Value::Null;
+    for record in records {
+        let decoded = ncp::decode(record.frame, ncp::MAX_BOUND).unwrap();
+        let arrays = decoded.owned_arrays();
+        let mut message = decoded.message;
+        message.as_object_mut().unwrap().remove("att");
+        match record.kind {
+            SENT => message["ack"] = previous,
+            RECEIVED => {
+                message["request"] = previous;
+                if message["seq"] == 0 {
+                    let open = message["body"].as_object_mut().unwrap();
+                    open.remove("nonce").unwrap();
+                    if let Some(value) = &nonce {
+                        open.insert("nonce".into(), value.clone());
+                    }
+                }
+            }
+            _ => panic!("expected alternating exchanges"),
+        }
+        let frame = ncp::encode(&message, &arrays).unwrap();
+        previous = Value::String(ncp::identity(&frame));
+        if let Some(writer) = &tap {
+            writer.record(record.kind, &frame).unwrap();
+        } else {
+            bytes.push(record.kind);
+            bytes.extend_from_slice(&record.time_ns.to_be_bytes());
+            bytes.extend_from_slice(&u32::try_from(frame.len()).unwrap().to_be_bytes());
+            bytes.extend_from_slice(&frame);
+        }
+    }
+    if let Some(writer) = tap {
+        writer.close().unwrap();
+    } else {
+        fs::write(path, bytes).unwrap();
+    }
+}
+
+#[test]
+fn historical_recording_without_nonce_preserves_the_missing_evidence() {
+    use ncp::transcript::{verify_with_openings, OpeningStatus};
+    let dir = copy("loop-1x1");
+    let path = dir.join("world-0.ncpt");
+    let original = assess_run(&dir).unwrap();
+    rewrite_opening(&path, true, None);
+    let (report, openings) = verify_with_openings(&path, None).unwrap();
+    assert!(report.ok());
+    assert_eq!(report.version, 1);
+    assert!(!report.closed);
+    assert_eq!(report.chain_ok, None);
+    assert_eq!(openings.len(), 1);
+    assert_eq!(openings[0].nonce, None);
+    assert_eq!(openings[0].status, OpeningStatus::Closed);
+    let assessed = assess_run(&dir).unwrap();
+    assert_eq!(steps(&assessed, 0), steps(&original, 0));
+    assert_eq!(assessed["calibrated_posterior"], false);
+    assert_eq!(
+        assessed["worlds"][0]["transcript_sha256"],
+        hex(&Sha256::digest(fs::read(path).unwrap()))
+    );
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn historical_exception_excludes_null_and_current_recordings() {
+    for (legacy, nonce) in [(true, Some(Value::Null)), (false, None)] {
+        let dir = copy("loop-1x1");
+        let path = dir.join("world-0.ncpt");
+        rewrite_opening(&path, legacy, nonce);
+        let report = ncp::transcript::verify(&path, None).unwrap();
+        assert!(!report.ok());
+        assert_eq!(report.version, if legacy { 1 } else { 2 });
+        assert_eq!(report.chain_ok, (!legacy).then_some(true));
+        assert!(assess_run(&dir).unwrap_err().0.contains("world-0.ncpt"));
+        fs::remove_dir_all(dir).unwrap();
     }
 }
 

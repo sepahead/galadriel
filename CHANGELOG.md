@@ -59,8 +59,18 @@ Before `1.0`, minor releases can contain breaking changes.
   tokio license record continues the projection chain; counts stay at 381 packages and 705
   assignments.
 
+### Fixed
+
+- Detect changes to file contents even when the size and timestamps stay the same.
+  Recheck the open file and compare digests across the publication guard and final rename.
+  These checks do not exclude concurrent writers.
+
 ### Changed
 
+- Update the optional `ncp-loop` reader to `sepahead-ncp-core` `2.0.0-rc.8` at
+  `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0` (revision 8 of the NCP 2 specification).
+  Check the locked SDK version and the direct runtime import. Keep the recorded CREBAIN runs
+  and the root workspace's separate NCP 1 and PID pins unchanged.
 - Update the independent `galadriel-local-adapter` NCP 2 pin from `sepahead-ncp-core` `2.0.0` at
   `2e24ef5b89feb3f1e4f4972e290201d93e2d0a8d` (revision 4) to `2.0.0-rc.7` at
   `51de40f4ba00d39da3d9f55898903bb7bde256dd` (revision 7 of the NCP 2 specification) in its

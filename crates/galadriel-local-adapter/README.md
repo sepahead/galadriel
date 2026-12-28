@@ -110,7 +110,7 @@ These component checks do not qualify NCP transport, real producer semantics, fi
 ## Optional NCP 2 loop reader
 
 The `ncp-loop` feature adds the `galadriel-ncp-loop` binary and the `ncp_loop::assess_run` library function.
-It uses the NCP 2 Rust core, package `sepahead-ncp-core` (library `ncp`), version `2.0.0-rc.7`.
+It uses the NCP 2 Rust core, package `sepahead-ncp-core` (library `ncp`), version `2.0.0-rc.8`.
 The separate `galadriel-ncp` consumer keeps its own NCP 1.0.0-rc.1 candidate dependency.
 The default library has no NCP dependency.
 The Galadriel wire-1.0 sidecar and Zenoh profiles remain separate.
@@ -152,9 +152,14 @@ One Visual channel with three declared dimensions cannot satisfy the unchanged t
 Its actual engine report therefore retains `InsufficientEvidence`.
 A run has at most 1,024 steps, and detector storage stays bounded by one 64-sample window for each drone.
 
-The manifest pins `sepahead-ncp-core` `2.0.0-rc.7` from public NCP source at `51de40f4ba00d39da3d9f55898903bb7bde256dd`, which implements revision 7 of the NCP 2 specification.
-The independent lock and source gate verify that exact optional dependency.
-No remote transport, signature, physical validity, Haldir gate, or complete release qualification follows from this component interface.
+The [source check](verify_source.py) requires the locked runtime import from `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0` (NCP 2 specification revision 8).
+The [tests](tests/ncp_loop.rs) compare the compiled version with the [source profile](source-profile.json).
+They modify temporary copies, not the recorded runs, to check historical formats.
+
+Only a version 1 recording with one distinct successful opening for the session can omit the opening nonce.
+`ncp::transcript::verify_with_openings` reports the omission. That file cannot distinguish openings across restarts.
+An explicit null nonce is invalid. Version 2 requires a nonce.
+These checks do not qualify remote transport, signatures, physical validity, Haldir or a release.
 
 The tests assess three recorded CREBAIN runs in [`tests/fixtures`](tests/fixtures/README.md): a clean run, a run with a sensor offset and a missing measurement, and a run with two worlds and five drones.
 They also refuse a changed transcript byte, a missing end record, a manifest that does not match the run, and a controller transcript in place of a world transcript.

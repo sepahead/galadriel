@@ -5181,6 +5181,46 @@ if child.returncode != -signal.SIGTERM:
             self.assertTrue(displaced.is_dir())
             self.assertFalse(os.path.lexists(output))
 
+    def test_publication_compares_contents_with_equal_file_times(self) -> None:
+        module = sys.modules["finalize_release"]
+        identity = module.rooted_path_identity
+
+        def same_times(metadata: os.stat_result):
+            return identity(metadata)._replace(modified_ns=0, changed_ns=0)
+
+        with tempfile.TemporaryDirectory() as directory:
+            staging = Path(directory) / ".staging"
+            staging.mkdir()
+            artifact = staging / "artifact"
+            artifact.write_bytes(b"first")
+            output = staging.with_name("closure")
+            with (
+                mock.patch.object(module, "rooted_path_identity", side_effect=same_times),
+                self.assertRaisesRegex(ReviewError, "changed during publication guard"),
+            ):
+                publish_staged_output(
+                    staging, output, pre_publish_guard=lambda: artifact.write_bytes(b"other")
+                )
+            self.assertFalse(os.path.lexists(output))
+            self.assertEqual(artifact.read_bytes(), b"other")
+
+    def test_publication_bounds_reads_across_directories(self) -> None:
+        module = sys.modules["finalize_release"]
+        with tempfile.TemporaryDirectory() as directory:
+            staging = Path(directory) / ".staging"
+            (staging / "nested").mkdir(parents=True)
+            (staging / "nested" / "a").write_bytes(b"1234")
+            (staging / "b").write_bytes(b"5678")
+            output = staging.with_name("closure")
+            with (
+                mock.patch.object(module, "MAX_QUALIFICATION_TIER_BYTES", 4),
+                mock.patch.object(module, "MAX_QUALIFICATION_CONTROL_BYTES", 3),
+                self.assertRaisesRegex(ReviewError, "aggregate byte limit"),
+            ):
+                publish_staged_output(staging, output)
+            self.assertFalse(os.path.lexists(output))
+            self.assertTrue(staging.is_dir())
+
     def test_publication_rejects_parent_chain_replacement(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
