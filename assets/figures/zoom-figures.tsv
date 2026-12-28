@@ -1,0 +1,3 @@
+# base: https://raw.githubusercontent.com/sepahead/galadriel/main/
+image	height	source	source_sha256
+architecture.png	1652	assets/architecture.svg	df6eb505e39732febdb0fa81b533ea1981c4fddad0833381406e5d1d9293ee6b

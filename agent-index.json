@@ -84,7 +84,8 @@
       "when": "Rust source changes; part of the CI set, not the complete mirror",
       "command": "cargo test --workspace --all-features --locked",
       "cost": "full"
-    }
+    },
+    {"id": "zoom-figures", "when": "README.md, a README figure source, assets/zoom.svg or assets/figures/ changes", "command": "python3 -IBS scripts/zoom_figures.py --check", "cost": "fast"}
   ],
   "generated": [
     {
@@ -98,7 +99,8 @@
     {
       "path": "release/0.9.0/local-convergence-schema.json",
       "regenerate": "python3 -B -E -s -S repo_work/local_convergence.py schema --repo ."
-    }
+    },
+    {"path": "assets/figures/", "regenerate": "python3 scripts/zoom_figures.py --write (needs rsvg-convert and Pillow); README zoom buttons open these opaque PNGs"}
   ],
   "frozen": [
     {

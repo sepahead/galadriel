@@ -63,6 +63,8 @@ Its selected build graph excludes the optional PID and transport libraries.
   <img src="assets/architecture.svg" alt="Separate full-core and scalar-monitor paths validate evidence, retain insufficiency, and produce advisory reports without command authority." width="1200">
 </picture>
 
+<a href="https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/architecture.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Text alternative.** The full core validates a track, exact sequence, scope, and comparable sensor projections.
 Magnitude and signed-consistency evidence enter conservative fusion.
 The independent scalar adapter uses magnitude evidence only.
