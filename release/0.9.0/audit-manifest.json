@@ -2541,12 +2541,12 @@
       "size_bytes": 260546
     },
     {
-      "git_blob_id": "d364a5ff6cdfd11e366d62acaa531a9f030e08df",
+      "git_blob_id": "72acf883a5ad22f1ad2016520ef54a2f84c70e7e",
       "git_mode": "100644",
       "path": "repo_work/freeze_audit_inputs.py",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "59db17738aadafd5194c495aa3be4cb1dc6f05c8576531fa5bb9ca961be09f20",
-      "size_bytes": 100677
+      "sha256": "307c2c012e623103abbbdd66562d47afa37c3f3f7443a4306197f8e2629996ff",
+      "size_bytes": 100708
     },
     {
       "git_blob_id": "3f9fbb1f4e30f56c621929f9f115e83ebe76b2a7",
