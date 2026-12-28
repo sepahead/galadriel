@@ -189,12 +189,12 @@
       "size_bytes": 1074
     },
     {
-      "git_blob_id": "2d5af213dcf5b18d44290ff1101a03ab6a0d18d0",
+      "git_blob_id": "19c847d654b7a517c9276f6f77618e3d7098c208",
       "git_mode": "100644",
       "path": "README.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "482566d3306b7dbc65f00b6a68e148473b05b84d027e4fc1ced49f3468e5fdf1",
-      "size_bytes": 18597
+      "sha256": "3715691a908d62e78a5013abf903717ac8421674f91a8a207dc99bbd3cdfbf49",
+      "size_bytes": 18509
     },
     {
       "git_blob_id": "9435b7605e786d371e99cda0559fd4fc9f632b8b",
@@ -3031,91 +3031,91 @@
     },
     {
       "kind": "external_reference",
-      "line": 12,
+      "line": 10,
       "path": "README.md",
       "url": "https://github.com/sepahead/galadriel/actions/workflows/ci.yml"
     },
     {
       "kind": "external_reference",
-      "line": 12,
+      "line": 10,
       "path": "README.md",
       "url": "https://github.com/sepahead/galadriel/actions/workflows/ci.yml/badge.svg"
     },
     {
       "kind": "external_reference",
-      "line": 13,
+      "line": 11,
       "path": "README.md",
       "url": "https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg"
     },
     {
       "kind": "external_reference",
-      "line": 14,
+      "line": 12,
       "path": "README.md",
       "url": "https://img.shields.io/badge/rust-1.89%2B-orange.svg"
     },
     {
       "kind": "external_reference",
-      "line": 15,
+      "line": 13,
       "path": "README.md",
       "url": "https://img.shields.io/badge/source%20state-unpublished%20candidate-orange.svg"
     },
     {
       "kind": "external_reference",
-      "line": 177,
+      "line": 175,
       "path": "README.md",
       "url": "https://github.com/sepahead/NCP/blob/main/local/modular/STATUS.md"
     },
     {
       "kind": "external_reference",
-      "line": 178,
+      "line": 176,
       "path": "README.md",
       "url": "https://github.com/sepahead/crebain/tree/main/integrations/ncp-force-ground-sensors"
     },
     {
       "kind": "external_reference",
-      "line": 182,
+      "line": 180,
       "path": "README.md",
       "url": "https://github.com/sepahead/crebain"
     },
     {
       "kind": "external_reference",
-      "line": 183,
+      "line": 181,
       "path": "README.md",
       "url": "https://github.com/sepahead/NCP"
     },
     {
       "kind": "external_reference",
-      "line": 184,
+      "line": 182,
       "path": "README.md",
       "url": "https://github.com/sepahead/pid-rs"
     },
     {
       "kind": "external_reference",
-      "line": 185,
+      "line": 183,
       "path": "README.md",
       "url": "https://github.com/sepahead/prisoma"
     },
     {
       "kind": "external_reference",
-      "line": 186,
+      "line": 184,
       "path": "README.md",
       "url": "https://github.com/sepahead/Paper2Brain"
     },
     {
       "kind": "external_reference",
-      "line": 187,
+      "line": 185,
       "path": "README.md",
       "url": "https://github.com/sepahead/haldir"
     },
     {
       "kind": "external_reference",
-      "line": 39,
+      "line": 37,
       "path": "README.md",
       "url": "https://github.com/sepahead/galadriel.git"
     },
     {
       "kind": "external_reference",
-      "line": 66,
+      "line": 64,
       "path": "README.md",
       "url": "https://raw.githubusercontent.com/sepahead/galadriel/main/assets/figures/architecture.png"
     },
