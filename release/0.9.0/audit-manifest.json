@@ -93,12 +93,12 @@
       "size_bytes": 1508
     },
     {
-      "git_blob_id": "80010337f9105dce4086d1dd36b4fec084af4aab",
+      "git_blob_id": "2d92f677059b8e8d1c747b519667613d2c606cae",
       "git_mode": "100644",
       "path": "AGENTS.md",
       "purpose": "normative documentation, repository metadata, and operator tooling",
-      "sha256": "e446e44585a775e76b3a8cbc5a8d7583819f263692475dbc44f6d4b193c2b20a",
-      "size_bytes": 16218
+      "sha256": "9f937fba047ff17a2f900faf4611bd74f556b8e787fa87b81c49c1155cb303aa",
+      "size_bytes": 16791
     },
     {
       "git_blob_id": "b36adcfb98e81de999603f88b2b3cffcbaa2ddb1",

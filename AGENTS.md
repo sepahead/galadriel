@@ -227,6 +227,8 @@ That biases readers and agents and weakens scientific rigor.
 State the substance in your own words with its date, cite the primary source, and do not link the post or name its author.
 Keep SVGs self-contained, readable, and accessible with adjacent prose alternatives.
 Inspect their rendered layout at normal, enlarged, and phone widths.
+Pair README figures in `<picture>` light and dark SVGs with subtle hairline borders and no thick left-side vertical accent bars, and keep the `assets/zoom.svg` zoom button aligned.
+Use warm parchment light (`#F7F3E9` canvas, `#FCFBF7` card, `#EFE9DB` surface, `#D2E0E2` rule, `#2C3E50` ink, `#1F3F60`/`#1F6968`/`#916400`/`#743E37`/`#187052` accents) and midnight sapphire dark (`#0D1826` canvas, `#142336` card, `#1B2E43` surface, `#2C435D` rule, `#FAF8F2` ink, `#6FA8DC`/`#4EC6C2`/`#E5BA48`/`#E0867B`/`#4BD19E` accents), and run `python3 scripts/zoom_figures.py --check`.
 
 Never stage secrets or place them in prompts, command arguments, logs, documents, commits, or evidence.
 Use the private reporting process in [SECURITY.md](SECURITY.md).
