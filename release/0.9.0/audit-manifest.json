@@ -53,12 +53,12 @@
       "size_bytes": 933
     },
     {
-      "git_blob_id": "fb4704b7cabee4f700f2ab212ff6d320935e9331",
+      "git_blob_id": "409336407748583cc731973cdc18cc3ad891f5c2",
       "git_mode": "100644",
       "path": ".github/workflows/ci.yml",
       "purpose": "continuous-integration and dependency-update policy",
-      "sha256": "bce17b2fa98835b42c98493063161c32387daa84b661f90056a4818da284a7a6",
-      "size_bytes": 12161
+      "sha256": "1a5107ceba4f9a632ae16fe54a7bf6ddebf2ed995086f6b5804730bfb3d338a4",
+      "size_bytes": 12178
     },
     {
       "git_blob_id": "f65e0e64ca1d9bb0be3ff73c8413ffa56e699930",
@@ -69,12 +69,12 @@
       "size_bytes": 14030
     },
     {
-      "git_blob_id": "e1b519d58e2f117e99b1c08a7ebf4bfd8e6c769d",
+      "git_blob_id": "60bb3a502f9065c5ee4dfb0a73d76ae7d42d4d41",
       "git_mode": "100644",
       "path": ".github/workflows/local-adapter.yml",
       "purpose": "continuous-integration and dependency-update policy",
-      "sha256": "b4a7cee80cf5fa0c0884cb98eb320a2e5ecfca1606c6fc63ccdc08be1925ccf0",
-      "size_bytes": 8342
+      "sha256": "471932b2667fde643118d23a079e173f985e4bb4ebeeb322d4d4b060fde89421",
+      "size_bytes": 8359
     },
     {
       "git_blob_id": "11e2b007ffb644259e56266a236b2956b6c59aa7",
